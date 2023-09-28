@@ -20,7 +20,7 @@ In a nutshell,
 
 ### Create API's
 
-When creating an API, we need to use one of the HTML protocols. Keep in mind that the protocols are called from the user's perspective. For example, when a user navigates to `google.com`, they're sending a `GET` request to the server. When a user creates a new reddit post, they're sending a `POST` request to the server.
+When creating an API, we need to use one of the HTML protocols. Keep in mind that the protocols are called from the user's perspective. For example, when a user navigates to `google.com`, their browser sends a `GET` request to the server. When a user creates a new reddit post, their browser sends a `POST` request to the server.
 
 The 4 common HTML protocols you need to know:
 - `GET` - gets data
@@ -29,7 +29,7 @@ The 4 common HTML protocols you need to know:
 - `DELETE` - deletes data
 - If you need to handle other HTML protocols, ask chatGPT for the rest or google it.
 
-Courtsey of Professor Applebaum, here's a very simple hello world API showing how to create API's in 2 steps and call them from the frontend.
+Courtesy of Professor Applebaum, here's a very simple hello world API showing how to create API's in 2 steps and call them from the frontend.
 
 **1st, create an function to handle `GET` requests in the `api.php` file.**
 
@@ -40,7 +40,7 @@ Route::get('/hello', function () {
     return 'Hello, World from Laravel!';
 });
 ```
-- When the user navigates to http://localhost/api/hello, the user will send a `GET` request to our server. With the code below, in the `api.php`, our server will recognize `/api/hello` as a valid route and send the text "Hello, World from Laravel!" back to the user's browser and display it.
+- When the user navigates to http://localhost/api/hello, a `GET` request is sent to our server. With the code below, in the `api.php`, our server will recognize `/api/hello` as a valid route and send the text "Hello, World from Laravel!" back to the user's browser and display it.
 - Most of the time, we're going to be sending json data
 
 **2nd, call the API from the frontend**
