@@ -21,8 +21,6 @@ In a nutshell,
 
 `api.php` - used to create API routes. Routes created under this file will build on the api route `/api/{our_awesome_api_function}` like this `http://example.com/api/get_user`.
 
-Custom `.php` files - most likely not going to happen, unless we need to create objects for our database resources like user, beacon, comment.
-
 **Files we'll be using in the `backend/database` folder:**
 
 WIP
