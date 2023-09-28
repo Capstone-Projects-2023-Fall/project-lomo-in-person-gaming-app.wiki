@@ -35,11 +35,6 @@ Need to know how to do these:
 ## Laravel / getting started with backend
 
 Need to understand these:
-- what Laravel is
-  - a php framework that can be used as a standalone backend or a full stack web app
-  - hailed as the thing that single-handedly saved php in the modern world
-- what a backend is and its responsibilities
-  - responsibilites: server, API, database, business logic/processing data, authentication and authorization, security, middleware, integration with external services, caching and optimization, logging and monitoring, deployment and scaling, testing
 - **the important folders and files to focus on**
   - backend/routes/api.php
   - backend/database
@@ -99,8 +94,6 @@ Need to know how to do these:
 ## Docker
 
 Need to understand these:
-  - what a docker container is
-    - a lightweight linux/windows "OS" that has "one" thing installed on it like just node or just python so that anyone can build on top of it without having to actually downloading node or python onto their machines or worry about compatibility issues and setup. the setup is just install docker and use it.
   - **what the sail command is**
     - remapping of docker commands to make it easier and faster to run docker commands in laravel
   - how docker-compose works
