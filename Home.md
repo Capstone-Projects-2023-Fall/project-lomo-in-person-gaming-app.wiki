@@ -1,6 +1,6 @@
 **This is both a cheatsheet and a knowledge speedrun** on the absolute bare minimum things that you need to know to get started.
 
-**Bolded means required know at "hello world" level.**
+**Bolded means required to know at "hello world" level.**
 
 Unbolded means you can get away with knowing _very_ little to none and be completely fine. It just helps with wrapping the mind around the technology or to understand it a little bit more.
 
