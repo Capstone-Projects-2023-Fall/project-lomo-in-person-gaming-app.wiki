@@ -21,7 +21,7 @@ Need to know how to do these:
     - `-d` option means in detached mode so you can keep using your terminal
     - command line:
       - `sail up`, `sail down`
-      - `docker compuse up`, `docker compose down`
+      - `docker compose up`, `docker compose down`
     - from docker desktop under the "containers" tab
   - use the laravel related command line tools with sail
 
@@ -30,12 +30,44 @@ Need to know how to do these:
 
 Need to understand these:
 - what react is
+  - a static site generator (ssg) created by meta
+- react hooks
+- react state (useState(), useEffect())
 - when to create components and when NOT to create components
+  - no hard and fast rules. generally, you create a component so you don't have to repeat yourself and reuse in other components or as a view container
 
 Need to know how to do these:
 - **create a component**
+    ```javascript
+    // src/MyComponent.js 
+    function MyComponent() = {
+      return (
+        <>
+          <div>Hello world!</div>
+          <p>Good night world!</p>
+        </>
+      )
+    }
+    export module default MyComponent
+    ```
 - **import a component**
+    ```javascript
+    // src/OtherComponent.js
+    import './MyComponent.js'
+
+    function OtherComponent() => {
+      return(
+        <>
+          <MyComponent />
+          <p>Hello from Other Component!</p>
+        </>
+      )
+    }
+    export module default OtherComponent
+    ```
 - unit testing in React
+  - Jest for the components????
+  - nock for the API stubbing???
 
 ## Laravel
 
@@ -53,5 +85,31 @@ Need to understand these:
 
 Need to know how to do these:
 - **send/get data to/from the frontend**
+    ```php
+    // api.php
+
+    Route::get('/hello',function (){
+      return 'Hello, World from Laravel!';
+    });
+    ```
+
+    ```javascript
+    // .js file in the frontend
+    var requestOptions = {
+      method: 'GET',
+      headers: {
+        "Accept": "text"
+      },
+      redirect: 'follow'
+    };
+  
+    fetch("http://localhost/api/hello", requestOptions)
+      .then(response => response.text())
+      .then(result => {
+        console.log(result)
+        setHello(result)
+      })
+      .catch(error => console.log('error', error));
+    ```
 - **send/get data to/from the database**
 - unit testing in laravel?????????
