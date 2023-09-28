@@ -31,7 +31,9 @@ The 4 common HTML protocols you need to know:
 
 Courtesy of Professor Applebaum, here's a very simple hello world API showing how to create API's in 2 steps and call them from the frontend.
 
-**1st, create an function to handle `GET` requests in the `api.php` file.**
+### 1. create a function to handle `GET` requests
+
+Start the laravel server.
 
 ```php
 // api.php
@@ -43,9 +45,9 @@ Route::get('/hello', function () {
 - When the user navigates to http://localhost/api/hello, a `GET` request is sent to our server. Our server will receive the request, recognize `/api/hello` as a valid route and send the text "Hello, World from Laravel!" back to the user's browser and display it.
 - Most of the time, we're going to be sending json data
 
-**2nd, call the API from the frontend**
+### 2. call the API from the frontend
 
-Call API using `fetch`:
+**Call API using `fetch`:**
 ```javascript
 var requestOptions = {
   method: 'GET',
@@ -64,7 +66,7 @@ fetch("http://localhost/api/hello", requestOptions)
   .catch(error => console.log('error', error));
 ```
 
-How to use `fetch` in a component:
+**Call API from in a component:**
 ```javascript
 // MyComponent.js
 
@@ -101,7 +103,7 @@ function MyComponent() => {
 export default MyComponent
 ```
 
-## Authentication for login
+### Authentication for login
 
 Idk how to do this, but I have a few leads and a code example:
 - research Laravel Sanctum
