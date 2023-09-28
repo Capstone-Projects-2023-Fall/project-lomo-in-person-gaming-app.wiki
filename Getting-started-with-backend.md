@@ -101,7 +101,26 @@ function MyComponent() => {
 export default MyComponent
 ```
 
+## Authentication for login
+
+Idk how to do this, but I have a few leads and a code example:
+- research Laravel Sanctum
+- understand what middleware is because that's what Laravel Sanctum is.
+- according to chatGPT, "Middleware components are used to intercept and process requests and responses before they reach the main application logic. Middleware can handle tasks like request logging, compression, and CORS (Cross-Origin Resource Sharing) headers."
+
+```php
+// api.php
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
+});
+```
+
 ## Test API's in React
+
+Idk how to do this yet, but I have a few leads:
+- use an API stubbing library to test API's because it's API library blind, so we can switch between fetch, axios, unfetch without having to rewrite our test cases again
+- a [recommended(https://www.anthonygonzales.dev/blog/how-to-test-data-fetching-components.html] library is nock because it's lightweight, portable, and well documented
 
 ```javascript
 // App.test.js
