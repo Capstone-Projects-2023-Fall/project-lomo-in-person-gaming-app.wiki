@@ -9,9 +9,9 @@ Unbolded means you can get away with knowing _very_ little to none and be comple
 Need to understand these:
 - what react is
   - a static site generator (ssg) created by meta
-- react state (useState(), useEffect())
 - when to create components and when NOT to create components
   - no hard and fast rules. generally, you create a component so you don't repeat yourself or as a view container
+- **app mockup**
 
 Need to know how to do these:
 - **create a component**
@@ -42,6 +42,7 @@ Need to know how to do these:
     }
     export module default OtherComponent
     ```
+- use react state: useState() and useEffect()
 - unit testing in React
   - Jest for the components????
   - nock for the API stubbing???
