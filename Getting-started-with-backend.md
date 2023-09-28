@@ -114,7 +114,7 @@ Idk how to do this yet, but I have a few leads:
 
 ```
 
-## Authentication for login / Middleware
+## Authentication / Middleware
 
 Idk how to do this, but I have a few leads and a code example:
 - research Laravel Sanctum
