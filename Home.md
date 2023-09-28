@@ -11,7 +11,7 @@ Need to understand these:
   - a static site generator (ssg) created by meta
 - when to create components and when NOT to create components
   - no hard and fast rules. generally, you create a component so you don't repeat yourself or as a view container
-- **app mockup**
+- how react state works
 
 Need to know how to do these:
 - **create a component**
