@@ -8,7 +8,7 @@ Most of the work will be in the `backend/route` and `backend/database` folders.
 
 We're only going to use the `api.php` file, vast majority of the time.
 
-`api.php` - used to create API routes. Routes created under this file will build on the api route `/api/{our_awesome_api_function}` like this `http://example.com/api/get_user`.
+`api.php` - Routes created under this file will build on the api route `/api/{our_awesome_api_function}` like this `http://example.com/api/get_user`.
 
 In a nutshell, 
 - Routes are like website links. 
