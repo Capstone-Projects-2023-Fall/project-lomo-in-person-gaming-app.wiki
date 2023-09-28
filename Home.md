@@ -72,7 +72,7 @@ Need to know how to do these:
     - from docker desktop under the "containers" tab
   - use the laravel related command line tools with sail
 
-## Laravel
+## Laravel / getting started with backend
 
 Need to understand these:
 - what Laravel is
