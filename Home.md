@@ -2,7 +2,7 @@
 
 **Bolded means required to know at "hello world" level.**
 
-Unbolded means you can get away with knowing _very_ little to none and be completely fine. It just helps with wrapping the mind around the technology or to understand it a little bit more.
+Unbolded means you can get away with knowing _very_ little to none and be completely fine. It just helps with understanding the tech a little bit more.
 
 ## React / getting started with frontend
 
