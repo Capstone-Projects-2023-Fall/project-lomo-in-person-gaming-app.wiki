@@ -49,8 +49,9 @@ Need to understand these:
   - backend/routes/api.php
   - backend/database
   - backend/.env
+- how HTML protocols work
 
-Need to kow how to do these:
+Need to know how to do these:
 - **send/get data to/from the frontend**
 - **send/get data to/from the database**
 - unit testing in laravel?????????
