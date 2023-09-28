@@ -2,7 +2,9 @@ IGNORE most of the folders in the `backend/`. Unless you want to build out a use
 
 Most of the work will be in the `backend/route` and `backend/database` folders.
 
-### `backend/route` folder
+## Folders and files
+
+**`backend/route` FOLDER:**
 
 We're only going to use the `api.php` file, vast majority of the time.
 
@@ -13,7 +15,7 @@ In a nutshell,
 - Any `.php` files created under this folder, will create a new subpage link similar to `example.com/subpage`. E.g: `github.com/profile` or `google.com/images`. 
 - Any html protocols created in those files will build on the file's route. 
 
-### `backend/database` folder
+**`backend/database` FOLDER**
 
 
 ### Create API's
