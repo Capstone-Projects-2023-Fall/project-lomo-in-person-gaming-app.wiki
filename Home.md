@@ -26,7 +26,7 @@ Need to know how to do these:
   - use the laravel related command line tools with sail
 
 
-## React
+## React / getting started with frontend
 
 Need to understand these:
 - what react is
