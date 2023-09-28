@@ -40,7 +40,7 @@ Route::get('/hello', function () {
     return 'Hello, World from Laravel!';
 });
 ```
-- When the user navigates to http://localhost/api/hello, a `GET` request is sent to our server. With the code below, in the `api.php`, our server will recognize `/api/hello` as a valid route and send the text "Hello, World from Laravel!" back to the user's browser and display it.
+- When the user navigates to http://localhost/api/hello, a `GET` request is sent to our server. Our server will receive the request, recognize `/api/hello` as a valid route and send the text "Hello, World from Laravel!" back to the user's browser and display it.
 - Most of the time, we're going to be sending json data
 
 **2nd, call the API from the frontend**
