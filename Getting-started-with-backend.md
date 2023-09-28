@@ -20,7 +20,7 @@ In a nutshell,
 
 ## Create API's
 
-When creating an API, we need to use one of the HTML protocols. Keep in mind that the protocols are called from the user's perspective. For example, when a user navigates to `google.com`, their browser sends a `GET` request to the server. When a user creates a new reddit post, their browser sends a `POST` request to the server.
+When creating an API, we need to use one of the HTML protocols.
 
 The 4 common HTML protocols you need to know:
 - `GET` - gets data
