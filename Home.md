@@ -62,12 +62,21 @@ Need to know how to do these:
   - **start/stop a docker container**
     - `-d` option means in detached mode so you can keep using your terminal
     - command line:
-      - `sail up`, `sail down`
-      - `docker compose up`, `docker compose down`
+       ```shell
+       # sail commands
+       sail up -d
+       sail down -d
+
+       # docker commands
+       docker compose up -d
+       docker compose down -d
+       ```
     - from docker desktop under the "containers" tab
   - use the laravel related command line tools with sail
 
 ## Laravel
+
+A little bit more in depth explanation can be found in [getting started with the backend](/Capstone-Projects-2023-Fall/project-lomo-in-person-gaming-app/wiki/Getting-started-with-backend)
 
 Need to understand these:
 - what Laravel is
