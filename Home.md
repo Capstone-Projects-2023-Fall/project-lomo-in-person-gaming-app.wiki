@@ -1,6 +1,6 @@
 Welcome to the project-lomo-in-person-gaming-app wiki!
 
-This is both a cheatsheet and a knowledge speedrun on the absolute bare minimum things that you need to know to get started.
+**This is both a cheatsheet and a knowledge speedrun** on the absolute bare minimum things that you need to know to get started.
 
 **Bolded means required know at "hello world" level.**
 
