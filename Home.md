@@ -1,7 +1,3 @@
-- [Getting started with frontend](#getting-started-with-frontend)
-- [Getting started with backend](#getting-started-with-backend)
-  - [Hello world example](#hello-world-example)
-
 ## Getting started with frontend
 
 WIP
