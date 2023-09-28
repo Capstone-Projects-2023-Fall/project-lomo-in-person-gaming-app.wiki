@@ -62,6 +62,7 @@ Know how to do these:
     function MyComponent() => {
       const [hello, setHello] = useState("");
 
+      // call the API
       useEffect(() => {
         var requestOptions = {
           method: 'GET',
@@ -75,14 +76,14 @@ Know how to do these:
           .then(response => response.text())
           .then(result => {
             console.log(result)
-            setHello(result)
+            setHello(result) // save the response from the server
           })
           .catch(error => console.log('error', error));
       }, []);
 
       return (
         <>
-          {hello}
+          {hello} // display the response
         </>
       )
     }
