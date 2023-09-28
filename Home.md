@@ -80,7 +80,8 @@ Need to understand these:
   - backend/database
   - backend/.env
 - **HTML protocols**
-  - `GET` - gets data
+  - created with the user's/client's perspective in mind
+  - `GET` - gets data from our servers for the user
   - `POST` - creates data
   - `PUT` - updates data
   - `DELETE` - deletes data
