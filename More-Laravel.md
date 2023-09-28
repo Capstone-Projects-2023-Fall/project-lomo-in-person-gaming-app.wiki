@@ -1,8 +1,8 @@
+## Folders and files
+
 IGNORE most of the folders in the `backend/`. Unless you want to build out a user interface (http://localhost) for the backend too. Laravel was designed to be either a standalone backend or a full stack web app.
 
 Most of the work will be in the `backend/route` and `backend/database` folders.
-
-## Folders and files
 
 ### `backend/route` folder
 
@@ -16,6 +16,7 @@ In a nutshell,
 - Any html protocols created in those files will build on the file's route. 
 
 ### `backend/database` folder
+
 
 
 ## Create API's
@@ -105,7 +106,7 @@ export default MyComponent
 
 ## Test API's in React
 
-Idk how to do this yet, but I have a few leads:
+Idk how to do this, but I have a few leads:
 - use an API stubbing library to test API's because it's API library blind, so we can switch between fetch, axios, unfetch without having to rewrite our test cases again
 - a [recommended(https://www.anthonygonzales.dev/blog/how-to-test-data-fetching-components.html] library is nock because it's lightweight, portable, and well documented
 
