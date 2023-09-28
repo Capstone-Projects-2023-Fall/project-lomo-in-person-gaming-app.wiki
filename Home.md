@@ -39,12 +39,23 @@ Understand these:
   - backend/database
   - backend/.env
 - **HTML protocols**
-  - `GET` - gets data from our servers for the user
+  - `GET` - gets data
   - `POST` - creates data
   - `PUT` - updates data
   - `DELETE` - deletes data
 
 Know how to do these:
+- use the laravel related command line tools with sail
+  - remap `.vendor/bin/sail` to just `sail` by adding `alias sail="./vendor/bin/sail"` to your `~/.zshrc` file or `~/.bashrc` file
+  - if you see any laravel guides online executing commands on laravel, prefix them with sail to install them inside the docker container
+  - common examples:
+  ```shell
+  php -> sail php
+  php artisan -> sail artisan
+  composer -> sail composer
+  node -> sail node
+  npm -> sail npm
+  ```
 - **send/get data to/from the frontend**
     ```php
     // api.php
@@ -120,4 +131,3 @@ Know how to do these:
        docker compose down -d
        ```
     - from docker desktop under the "containers" tab
-  - use the laravel related command line tools with sail
