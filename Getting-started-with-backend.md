@@ -4,7 +4,7 @@ Most of the work will be in the `backend/route` and `backend/database` folders.
 
 ## Folders and files
 
-**`backend/route` FOLDER:**
+### `backend/route` folder
 
 We're only going to use the `api.php` file, vast majority of the time.
 
@@ -15,10 +15,10 @@ In a nutshell,
 - Any `.php` files created under this folder, will create a new subpage link similar to `example.com/subpage`. E.g: `github.com/profile` or `google.com/images`. 
 - Any html protocols created in those files will build on the file's route. 
 
-**`backend/database` FOLDER**
+### `backend/database` folder
 
 
-### Create API's
+## Create API's
 
 When creating an API, we need to use one of the HTML protocols. Keep in mind that the protocols are called from the user's perspective. For example, when a user navigates to `google.com`, their browser sends a `GET` request to the server. When a user creates a new reddit post, their browser sends a `POST` request to the server.
 
@@ -101,7 +101,7 @@ function MyComponent() => {
 export default MyComponent
 ```
 
-### Test API's in React
+## Test API's in React
 
 ```javascript
 // App.test.js
