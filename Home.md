@@ -76,8 +76,6 @@ Need to know how to do these:
 
 ## Laravel
 
-A little bit more in depth explanation can be found in [getting started with the backend](/Capstone-Projects-2023-Fall/project-lomo-in-person-gaming-app/wiki/Getting-started-with-backend)
-
 Need to understand these:
 - what Laravel is
   - a php framework that can be used as a standalone backend or a full stack web app
@@ -105,22 +103,38 @@ Need to know how to do these:
     ```
 
     ```javascript
-    // code snippet of how to call an API in javascript using the fetch library
-    var requestOptions = {
-      method: 'GET',
-      headers: {
-        "Accept": "text"
-      },
-      redirect: 'follow'
-    };
-  
-    fetch("http://localhost/api/hello", requestOptions)
-      .then(response => response.text())
-      .then(result => {
-        console.log(result)
-        setHello(result)
-      })
-      .catch(error => console.log('error', error));
+    // MyComponent.js
+
+    import { useEffect, useState } from 'react'
+
+    function MyComponent() => {
+      const [hello, setHello] = useState("");
+
+      useEffect(() => {
+        var requestOptions = {
+          method: 'GET',
+          headers: {
+            "Accept": "text"
+          },
+          redirect: 'follow'
+        };
+        
+        fetch("http://localhost/api/hello", requestOptions)
+          .then(response => response.text())
+          .then(result => {
+            console.log(result)
+            setHello(result)
+          })
+          .catch(error => console.log('error', error));
+      }, []);
+
+      return (
+        <>
+          {hello}
+        </>
+      )
+    }
+    export default MyComponent
     ```
 - **send/get data to/from the database**
 - unit testing in laravel?????????
