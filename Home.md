@@ -1,8 +1,7 @@
 This is both a cheatsheet and a knowledge speedrun.
 
 ## React / getting started with frontend
-
-Need to know how to do these:
+Know how to do these:
 - **create a component**
     ```javascript
     // src/MyComponent.js 
@@ -34,7 +33,7 @@ Need to know how to do these:
 
 ## Laravel / getting started with backend
 
-Need to understand these:
+Understand these:
 - **the important folders and files to focus on**
   - backend/routes/api.php
   - backend/database
@@ -45,7 +44,7 @@ Need to understand these:
   - `PUT` - updates data
   - `DELETE` - deletes data
 
-Need to know how to do these:
+Know how to do these:
 - **send/get data to/from the frontend**
     ```php
     // api.php
@@ -89,18 +88,24 @@ Need to know how to do these:
     }
     export default MyComponent
     ```
+- **test API's**
+  - go to the browser and enter the API route: http://localhost/api/hello
+  - `curl http://localhost/api/hello`
+  - use the desktop version of postman
+  - use a React API testing library to make sure that it works on the frontend
 - **send/get data to/from the database**
+
 
 ## Docker
 
-Need to understand these:
+Understand these:
   - **what the sail command is**
     - remapping of docker commands to make it easier and faster to run docker commands in laravel
   - how docker-compose works
     - the equivalent of a makefile in C
     - you can use `docker run` to start a container with literally *multiple* lines of options OR put all of those options in a docker-compose.yml file and run `docker compose up` instead
 
-Need to know how to do these:
+Know how to do these:
   - **start/stop a docker container**
     - `-d` option means in detached mode so you can keep using your terminal
     - command line:
