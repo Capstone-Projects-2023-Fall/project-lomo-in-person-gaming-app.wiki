@@ -49,13 +49,14 @@ Know how to do these:
   - remap `.vendor/bin/sail` to just `sail` by adding `alias sail="./vendor/bin/sail"` to your `~/.zshrc` file or `~/.bashrc` file
   - if you see any laravel guides online executing commands on laravel, prefix them with sail to install them inside the docker container
   - common examples:
-  ```shell
-  php -> sail php
-  php artisan -> sail artisan
-  composer -> sail composer
-  node -> sail node
-  npm -> sail npm
-  ```
+    ```shell
+    # make sure you're in the backend/ folder for sail to work!
+    php -> sail php
+    php artisan -> sail artisan
+    composer -> sail composer
+    node -> sail node
+    npm -> sail npm
+    ```
 - **send/get data to/from the frontend**
     ```php
     // api.php
