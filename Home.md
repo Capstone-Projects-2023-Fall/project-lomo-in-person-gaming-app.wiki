@@ -1,6 +1,6 @@
 This is both a cheatsheet and a knowledge speedrun.
 
-## React / getting started with frontend
+## React
 Know how to do these:
 - **create a component**
     ```javascript
@@ -31,13 +31,18 @@ Know how to do these:
     export module default OtherComponent
     ```
 
-## Laravel / getting started with backend
+## Laravel
 
 Understand these:
 - **the important folders and files to focus on**
   - backend/routes/api.php
+    - to create the API's between the server and the frontend and the database
+  - backend/app/Http
+    - to create the API's between the database and the server
   - backend/database
+    - to create the API's between the database and the server
   - backend/.env
+    - to setup the database env variables
 - **HTML protocols**
   - `GET` - gets data
   - `POST` - creates data
@@ -58,6 +63,7 @@ Know how to do these:
     npm -> sail npm
     ```
 - **send/get data to/from the frontend**
+  - IMPORTANT! THIS IS A PUBLIC API EXAMPLE. WE NEED TO DO A PRIVATE API USING MIDDLEWARE.
     ```php
     // api.php
 
