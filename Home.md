@@ -36,13 +36,13 @@ Know how to do these:
 Understand these:
 - **the important folders and files to focus on**
   - backend/routes/api.php
-    - to create the API's between the server and the frontend and the database
+    - to create the API's between the server and the frontend
+    - to call the API's for the database
   - backend/app/Http
     - to create the API's between the database and the server
   - backend/database
     - to create the API's between the database and the server
   - backend/.env
-    - to setup the database env variables
 - **HTML protocols**
   - `GET` - gets data
   - `POST` - creates data
