@@ -1,3 +1,5 @@
+Checkout the guides on how to get started for frontend and backend on the right side.
+
 ## Setup local machine
 
 For frontend development, **make sure you're in the `frontend/` folder**.
