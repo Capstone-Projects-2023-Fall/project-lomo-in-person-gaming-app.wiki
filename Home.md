@@ -22,6 +22,22 @@ Read as much as or as little as you want. This guide is meant to provide a gener
 1. [API routes are used to connect frontend and backend together by creating url links.](#1-api-routes)
 2. [Controller classes are used to connect backend and databases together.](#2-controllers)
 3. [Model classes are used to connect database and backend together.](#3-models)
+4. [WebSockets are used to push real-time changes to all users without having to refresh the page.](#4-websockets)
+    - WebSockets are defined by 2 classes: 
+      - Broadcast Events: called from the Controller class to trigger the event; used to define what data will be sent through the WebSocket
+      - Event Listeners: automatically called from the Broadcast Event; used to define which WebSocket channel to send the data through
+
+**Data flow:**
+```mermaid
+sequenceDiagram
+
+actor User
+participant Frontend
+participant API Routes
+participant Controller
+participant Model
+participant WebSockets
+```
 
 ## 1. API routes
 ### Concepts 
