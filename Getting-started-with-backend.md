@@ -1,21 +1,35 @@
-Read as much as or as little as you want. (In theory) This guide is to help people understand how the backend works and start coding as quickly as possible. It provides a general idea on the syntax, how to navigate Laravel's codebase, and how the backend is connected to the frontend and database.
-
-The purpose of the backend is to move data between the frontend and the database. The backend is the middleman for those two.
+Read as much as or as little as you want. This guide is meant to provide a general understand of how the backend works and start coding as quickly as possible.
 
 **The docker container must be running to develop anything on the backend! It doesn't have to be running all of the time, but it needs to be running to start the server and run commands!** To understand more about docker and the docker commands, checkout the **Docker** section.
 
-## 1. API routes connect frontend and backend.
+## The high level gist of how the backend works
+
+**The purpose of the backend is to move data between the frontend and the database.** The backend is the middleman for those two.
+
+**Laravel follows the Model-View-Controller (MVC) pattern. A combination of HTTP requests and WebSockets will be used to move data between frontend and database.**
+- MVC pattern
+  - The Model refers to the database. These files can read and write to the database.
+  - The View refers to the frontend.
+  - The Controller is the middleman that moves data between the model/database and the view/controller. For example, it receives data from the frontend, processes it, then sends it to the database.
+- API's built with predefined HTTP requests are called RESTful API's.
+  - Predefined CRUD HTTP requests:
+    - GET - gets data
+    - POST - creates data
+    - PUT - updates data
+    - DELETE - deletes data
+- WebSockets create a bidirectional connection between the 
+
+**How to move data in backend:**
+1. [API routes are used to connect frontend and backend together by creating url links.](#1-api-routes)
+2. [Controller classes are used to connect backend and databases together.](#2-controllers-connect-backend-and-database)
+3. [Model classes are used to connect database and backend together.](#3-models-connect-between-the-database-and-the-backend)
+
+## 1. API routes
 ### Concepts 
 - Routes are basically subpage urls. For example, `/images` is a subpage route for `google.com/images`.
 - API routes are links that are specifically used for sending data to and from the server and requires authentication to access the link/route.
 - API routes must be routed through middleware to make them private.
     - Laravel has a builtin middleware called Laravel Sanctum.
-- We're building RESTful API's which mean that the API routes will use predefined HTTP requests.
-- CRUD HTTP requests:
-    - GET - gets data
-    - POST - creates data
-    - PUT - updates data
-    - DELETE - deletes data
 
 ### Files and folders
 - `routes/api.php`: creates routes to send and receive data from the backend
@@ -88,7 +102,7 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
     export default MyComponent
     ```
 
-## 2. Controllers connect backend and database.
+## 2. Controllers
 ### Concepts
 - Each controller class is a collection of methods that handles and process data from a specific route. Then sends that data to either the frontend or the database.
 
@@ -147,7 +161,7 @@ This simple API route displays hello world, but calls the method from a controll
 4. Test the API
 
 
-## 3. Models connect between the database and the backend.
+## 3. Models
 ### Concepts
 - Models are responsible for interacting with the database, such as retrieving data, updating records, or creating new records. 
 - When getting data from the database, Models will also convert the database's data type into php data types.
@@ -159,7 +173,9 @@ This simple API route displays hello world, but calls the method from a controll
     - The `php artisan make:model` command generates boilerplate Model classes.
 - `app/Http/Controllers`. Controllers send and receive data from the Model classes.
 
-## 4. WebSocket connection between frontend and backend.
+### Code examples with a blog post
+
+## 4. WebSockets
 
 
 ## Docker
