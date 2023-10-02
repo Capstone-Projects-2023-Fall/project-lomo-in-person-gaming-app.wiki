@@ -15,6 +15,7 @@ Read as much as or as little as you want. This guide is meant to provide a gener
   - Predefined CRUD HTTP requests:
     - GET - gets data
     - POST - creates data
+    - PATCH - updates some data
     - PUT - updates data
     - DELETE - deletes data
 
@@ -118,7 +119,7 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
         - POST /resource: Maps to the store method, which processes the submission of the create form to store a new resource item.
         - GET /resource/{resource}: Maps to the show method, which displays the details of a specific resource item.
         - GET /resource/{resource}/edit: Maps to the edit method, which displays a form to edit an existing resource item.
-        - PUT /resource/{resource}: Maps to the update method, which processes the submission of the edit form to update an existing resource item.
+        - PUT / PATCH /resource/{resource}: Maps to the update method, which processes the submission of the edit form to update an existing resource item.
         - DELETE /resource/{resource}: Maps to the destroy method, which handles the deletion of a specific resource item.
 
 ### Code example with hello world
