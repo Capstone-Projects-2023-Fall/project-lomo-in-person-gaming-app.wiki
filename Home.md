@@ -6,11 +6,14 @@ For frontend development, **make sure you're in the `frontend/` folder**.
 
 For backend development, **make sure you're in the `backend/` folder**.
 
+For documentations, **make sure you're in the `documentation/` folder**.
+
 1. **Install required programs** 
    1. Docker Desktop 4+
    2. npm 8+
    3. git 2+
-   4. Linux subsystem (for Windows-based computers only)
+   4. yarn 1.22+
+   5. Linux subsystem (for Windows-based computers only)
 2. **Git clone this repo**
 3. **Setup frontend**
    1. Go to the `frontend` folder
@@ -57,12 +60,13 @@ For backend development, **make sure you're in the `backend/` folder**.
           docker exec -it <container-name> <command>
           docker exec -it <container-name> php artisan
 
-          # or don't use sail or the docker commands and use the docker container's command line instead
+          # or don't use sail or the docker commands and instead use the docker container's command line instead
           docker exec -it sh # first run this to get inside the docker container's command line
           php artisan <command> # then run commands as if you it's your local machine
           ```
-5. **Run app**
-   1. Start the backend server
+
+## Run app
+   3. Start the backend server
       1. Open the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
       2. Start the docker container
           ```bash
@@ -76,8 +80,37 @@ For backend development, **make sure you're in the `backend/` folder**.
 
           # -d means to start the container in detached mode so that it's running in the background and doesn't show real time logs in your terminal
           ```
-   2. Start frontend server
+   4. Start frontend server
       ```bash
       cd frontend
       npm start
       ```
+   5. Go to http://localhost:3000 to see the frontend server
+   6. Go to http://localhost/ to UI for the backend server
+      - Note: all API's calls will use the backend server's URL
+
+### Stop running the app
+1. Stop docker
+    ```bash
+    sail down # using sail
+    docker compose down # or using docker
+    ```
+2. Stop the react server: enter `Ctrl+C` into the terminal running the react server.
+
+## Run docusaurus on local machine
+The official way to run docusaurus is to go into the `documentation/` folder and run `set PROJECT_NAME=lomo && yarn start`. But for some reason, `PROJECT_NAME` is not being set correctly, so it just remains empty and `yarn start` will throw an error.
+
+So here's a hacky way to view docusaurus on your machine without waiting for it to merge into the main branch:
+
+**NOTE: BE CAREFUL. DO. NOT. COMMIT OR ADD ANY CHANGES TO THE `docusaurus.config.js` FILE!**
+
+1. `cd documentation`
+2. Open `docusaurus.config.js`
+3. Comment out `const title = ''+process.env.PROJECT_NAME.replaceAll('-',' ').split(' ').map((word) => {
+  return word[0].toUpperCase() + word.substring(1);
+}).join(' ');`
+4. Underneath it, add `const title='lomo'`
+5. Save the file
+6. Run `yarn start`
+7. Go to http://localhost:3000 to view the docusarus website
+8. Run `git checkout -- docusaurus.config.js` to discard the changes.

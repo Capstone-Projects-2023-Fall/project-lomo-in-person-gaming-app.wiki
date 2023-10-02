@@ -11,8 +11,7 @@ Read as much as or as little as you want. This guide is meant to provide a gener
   - The Model refers to the database. These files can read and write to the database.
   - The View refers to the frontend.
   - The Controller is the middleman that moves data between the model/database and the view/controller. For example, it receives data from the frontend, processes it, then sends it to the database.
-- API's built with predefined HTTP requests are called RESTful API's.
-  - Predefined CRUD HTTP requests:
+- HTTP requests:
     - GET - gets data
     - POST - creates data
     - PATCH - updates some data
@@ -24,8 +23,6 @@ Read as much as or as little as you want. This guide is meant to provide a gener
 2. [Controller classes are used to connect backend and databases together.](#2-controllers)
 3. [Model classes are used to connect database and backend together.](#3-models)
 4. [WebSockets are used to push real-time changes to all users without having to refresh the page.](#4-websockets)
-
-**Data flow visual:**
 
 ## 1. API routes
 ### Concepts 
@@ -176,7 +173,7 @@ This simple API route displays hello world, but calls the method from a controll
     - The `php artisan make:model` command generates boilerplate Model classes.
 - `app/Http/Controllers`. Controllers send and receive data from the Model classes.
 
-### Code examples with a blog post
+### Code examples with a tweet
 
 ## 4. WebSockets
 
