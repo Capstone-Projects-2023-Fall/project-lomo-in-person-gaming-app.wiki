@@ -1,4 +1,3 @@
-# Getting started with backend
 Read as much as or as little as you want. (In theory) This guide is to help people understand how the backend works and start coding as quickly as possible. It provides a general idea on the syntax, how to navigate Laravel's codebase, and how the backend is connected to the frontend and database.
 
 The purpose of the backend is to move data between the frontend and the database. The backend is the middleman for those two.
@@ -91,7 +90,7 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
 
 ## 2. Controllers connect backend and database.
 ### Concepts
-- Each controller class is a collection of methods that handles and process data from a specific route. Then sends that data to either the frontend or the backend.
+- Each controller class is a collection of methods that handles and process data from a specific route. Then sends that data to either the frontend or the database.
 
 ### Files and folders
 - Controller files are in the `app/Http/Controllers` folder.
