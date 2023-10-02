@@ -27,7 +27,7 @@ For backend development, **make sure you're in the `backend/` folder**.
       ```
    2. Install backend dependencies
       1. Start the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
-      2. Install composer dependencies
+      2. Install composer dependencies (composer is a package manager for php)
           ```bash
          # multiline
           docker run --rm \
