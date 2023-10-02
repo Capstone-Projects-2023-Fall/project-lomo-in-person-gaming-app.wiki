@@ -1,3 +1,4 @@
+# Getting started with backend
 Read as much as or as little as you want. (In theory) This guide is to help people understand how the backend works and start coding as quickly as possible. It provides a general idea on the syntax, how to navigate Laravel's codebase, and how the backend is connected to the frontend and database.
 
 The purpose of the backend is to move data between the frontend and the database. The backend is the middleman for those two.
@@ -167,8 +168,50 @@ This simple API route displays hello world, but calls the method from a controll
 ## Docker
 
 ### Concepts
+- The `docker compose` command is the equivalent of a makefile in C
+    - You can use docker run to start a container with literally multiple lines of options OR put all of those options in a docker-compose.yml file and run docker compose up instead.
 
 ### Docker commands
+#### Start/stop container
+- use Docker Desktop. Go to the "containers" tab, click the start/stop button next to the container called 'backend' or 'laravel.test-1'
+- use the command line:
+```bash
+# start container
+sail up -d
+docker compose up -d
+
+# stop container
+sail down
+docker compose down
+```
+
+#### Show a list of running containers
+```bash
+docker ps
+```
+
+#### Show a list of ALL containers, both running and stopped
+```bash
+docker ps -a
+```
+
+#### Get container id and container name
+1. Run `docker ps -a` to show all containers
+2. Find the container name or container id for the specific container you want to reference and copy it
+
+#### Access the docker container's command line
+```bash
+docker exec -it sh
+```
+
+`sh` means shell. You can now access all of the laravel files inside of the docker container and run the usual shell commands. You can also run all the laravel related commands without the `docker exec -it` or `sail` prefix.
+
+For example:
+```bash
+docker exec -it sh
+php --version
+```
+
 
 ### Execute Laravel commands in docker
 #### Execute `php` commands
