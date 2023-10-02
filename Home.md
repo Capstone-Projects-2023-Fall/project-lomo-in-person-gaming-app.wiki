@@ -13,22 +13,13 @@ For documentations, **make sure you're in the `documentation/` folder**.
    2. npm 8+
    3. git 2+
    4. yarn 1.22+
-   5. Linux subsystem (for Windows-based computers only)
+   5. (For Windows machines only) Linux subsystem such as WSL
 2. **Git clone this repo**
 3. **Setup frontend**
-   1. Go to the `frontend` folder
-      ```bash
-      cd frontend
-      ```
-   2. Install node dependencies 
-      ```bash
-      npm install
-      ```
+   1. Go to the frontend folder: `cd frontend`
+   2. Install node dependencies: `npm install`
 4. **Setup backend**
-   1. Go to the `backend` folder
-      ```bash
-      cd backend
-      ```
+   1. Go to the backend folder: `cd backend`
    2. Install backend dependencies
       1. Start the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
       2. Install composer dependencies (composer is a package manager for php)
@@ -64,6 +55,9 @@ For documentations, **make sure you're in the `documentation/` folder**.
           docker exec -it sh # first run this to get inside the docker container's command line
           php artisan <command> # then run commands as if you it's your local machine
           ```
+5. Setup documentation
+   1. Go to `documentation` folder
+   2. Install node dependencies: `yarn install`
 
 ## Run app
    3. Start the backend server
@@ -86,7 +80,7 @@ For documentations, **make sure you're in the `documentation/` folder**.
       npm start
       ```
    5. Go to http://localhost:3000 to see the frontend server
-   6. Go to http://localhost/ to UI for the backend server
+   6. Go to http://localhost/ to see the UI for the backend server (a default Laravel welcome screen)
       - Note: all API's calls will use the backend server's URL
 
 ### Stop running the app
@@ -102,15 +96,13 @@ The official way to run docusaurus is to go into the `documentation/` folder and
 
 So here's a hacky way to view docusaurus on your machine without waiting for it to merge into the main branch:
 
-**NOTE: BE CAREFUL. DO. NOT. COMMIT OR ADD ANY CHANGES TO THE `docusaurus.config.js` FILE!**
+**NOTE: BE CAREFUL. DO. NOT. 'GIT COMMIT' OR 'GIT ADD' ANY CHANGES TO THE `docusaurus.config.js` FILE!**
 
 1. `cd documentation`
 2. Open `docusaurus.config.js`
-3. Comment out `const title = ''+process.env.PROJECT_NAME.replaceAll('-',' ').split(' ').map((word) => {
-  return word[0].toUpperCase() + word.substring(1);
-}).join(' ');`
-4. Underneath it, add `const title='lomo'`
-5. Save the file
-6. Run `yarn start`
-7. Go to http://localhost:3000 to view the docusarus website
-8. Run `git checkout -- docusaurus.config.js` to discard the changes.
+3. Comment out `const title = ''+process.env.PROJECT_NAME.replaceAll('-',' ').split(' ').map((word) => { return word[0].toUpperCase() + word.substring(1); }).join(' ');`
+1. Underneath it, add `const title='lomo'`
+2. Save the file
+3. Run `yarn start`
+4. Go to http://localhost:3000 to view the docusarus website
+5. Run `git checkout -- docusaurus.config.js` to discard the changes.

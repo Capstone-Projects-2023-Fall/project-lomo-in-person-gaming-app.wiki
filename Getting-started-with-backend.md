@@ -47,6 +47,7 @@ Read as much as or as little as you want. This guide is meant to provide a gener
 
 **Route syntax:**
 ```php
+// public route
 Route::<httpRequest>('/url', functionToHandleData())
 ```
 
@@ -74,8 +75,8 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
     function MyComponent() => {
         const [hello, setHello] = useState("");
 
-        // call the API
         useEffect(() => {
+            // http request options 
             var requestOptions = {
                 method: 'GET',
                 headers: {
@@ -84,6 +85,9 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
                 redirect: 'follow'
             };
             
+            // call the API using fetch, a builtin http-request package
+            // but if we use a different package, we can just use that
+            // the point is that api calls must be in the useEffect() function
             fetch("http://localhost/api/hello", requestOptions)
                 .then(response => response.text())
                 .then(result => {
@@ -166,14 +170,14 @@ This simple API route displays hello world, but calls the method from a controll
 - Models are responsible for interacting with the database, such as retrieving data, updating records, or creating new records. 
 - When getting data from the database, Models will also convert the database's data type into php data types.
 - All models have `protected fillable = []` which lists all the fields in the database table.
-- All models have getter and setter methods for each field in the database table.
+- All models must have getter and setter methods for each field in the database table.
 
 ### Files and folders
 - `app/Models` folder contains all of the Model files.
     - The `php artisan make:model` command generates boilerplate Model classes.
 - `app/Http/Controllers`. Controllers send and receive data from the Model classes.
 
-### Code examples with a tweet
+### Code example with a tweet
 
 ## 4. WebSockets
 
@@ -181,59 +185,85 @@ This simple API route displays hello world, but calls the method from a controll
 ## Docker
 
 ### Concepts
+- A docker container is kind of a virtual machine except it only runs a lightweight command line version of Linux and uses the host computer's resources to function. It's supposed to be lightweight.
 - The `docker compose` command is the equivalent of a makefile in C
-    - You can use docker run to start a container with literally multiple lines of options OR put all of those options in a docker-compose.yml file and run docker compose up instead.
+    - You can use docker run to start a container with literally multiple lines of options OR put all of those options in a docker-compose.yml file and run `docker compose up` instead.
+- The `docker-compose.yml` file describes how the docker container is built.
+  - It can bundle docker images together 
 
 ### Docker commands
 #### Start/stop container
-- use Docker Desktop. Go to the "containers" tab, click the start/stop button next to the container called 'backend' or 'laravel.test-1'
-- use the command line:
-```bash
-# start container
-sail up -d
-docker compose up -d
+You can either use Docker Desktop's Dashboard or the command line. 
+- Docker Desktop:
+  - Go to the "containers" tab, click the start/stop button next to the container called 'backend' or 'laravel.test-1'
+- Command line:
+    ```bash
+    # start container
+    sail up -d
+    docker compose up -d
 
-# stop container
-sail down
-docker compose down
-```
+    # stop container
+    sail down
+    docker compose down
+    ```
 
-#### Show a list of running containers
-```bash
-docker ps
-```
+#### Show a list of containers
 
-#### Show a list of ALL containers, both running and stopped
-```bash
-docker ps -a
-```
+You can either use Docker Desktop's Dashboard or the command line.
 
-#### Get container id and container name
-1. Run `docker ps -a` to show all containers
-2. Find the container name or container id for the specific container you want to reference and copy it
+- Docker Desktop:
+  - Go to the "container" tab to see a list of all containers, both running and stopped
+- Command line:
+  - Show active containers only: `docker ps`
+  - Show ALL containers, both active and inactive: `docker ps -a`
 
-#### Access the docker container's command line
-```bash
-docker exec -it sh
-```
+#### Get container id
 
-`sh` means shell. You can now access all of the laravel files inside of the docker container and run the usual shell commands. You can also run all the laravel related commands without the `docker exec -it` or `sail` prefix.
+You can either use Docker Desktop's Dashboard or the command line.
 
-For example:
-```bash
-docker exec -it sh
-php --version
-```
+- Docker Desktop
+  - Go to the "container" tab.
+  - Find backend > laravel.test-1 container
+  - Underneath the container title is a string of characters like `47e98223b7bf`. That's the container id.
+  - Copy the container id
+- Command line
+  - Run `docker ps -a` to show all containers
+  - Find the container id and copy it
 
+#### Get container name
+
+Easiest and surest way is to use the command line
+1. Run `docker ps -a` to show all the containers
+2. Find the container name and copy it
 
 ### Execute Laravel commands in docker
+
+#### Access the docker container's command line
+
+You can either use Docker Desktop's Dashboard or the command line
+
+##### Docker Desktop
+1. Go to the "containers" tab
+2. Make sure that the laravel container is RUNNING
+3. Click into the laravel container
+4. Click the "terminal" tab
+5. Start running commands as if it's your local machine. Meaning, don't use `sail` commands or docker commands, just use the original commands
+   - Example: run `php --version` instead of `sail php --verion` or `docker exec -it <container-id/name> php --version`
+
+##### Command line
+1. Run `docker exec -it <container-id/name> sh` to enter the command line inside the docker container
+   1. `sh` means shell
+   2. `-it` means interactive
+2. Start running commands as if it's your local machine. Meaning, don't use `sail` commands or docker commands, just use the original commands
+   - Example: run `php --version` instead of `sail php --verion` or `docker exec -it <container-id/name> php --version`
+
 #### Execute `php` commands
 `php` is the programming language that laravel uses.
 
 ```bash
 php <command> # original command without docker
 sail php <command> # laravel sail's shorthand command
-docker exec -it <container-name> php <command> # docker command
+docker exec -it <container-id/name> php <command> # docker command
 ```
 
 #### Execute `php artisan` commands
@@ -242,7 +272,7 @@ docker exec -it <container-name> php <command> # docker command
 ```bash
 php artisan <command> # original command without docker
 sail artisan <command> # laravel sail's shorthand command
-docker exec -it <container-name> php artisan <command> # docker command
+docker exec -it <container-id/name> php artisan <command> # docker command
 ```
 
 #### Execute `composer` commands
@@ -251,5 +281,5 @@ docker exec -it <container-name> php artisan <command> # docker command
 ```bash
 composer <command> # original command without docker
 sail composer <command> # laravel sail's shorthand command
-docker exec -it <container-name> composer <command> # docker command
+docker exec -it <container-id/name> composer <command> # docker command
 ```
