@@ -6,10 +6,11 @@ For frontend development, **make sure you're in the `frontend/` folder**.
 
 For backend development, **make sure you're in the `backend/` folder**.
 
-1. **Install** 
+1. **Install required programs** 
    1. Docker Desktop 4+
    2. npm 8+
    3. git 2+
+   4. Linux subsystem (for Windows-based computers only)
 2. **Git clone this repo**
 3. **Setup frontend**
    1. Go to the `frontend` folder
