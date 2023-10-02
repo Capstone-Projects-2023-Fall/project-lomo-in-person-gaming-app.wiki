@@ -159,8 +159,6 @@ This simple API route displays hello world, but calls the method from a controll
     - The `php artisan make:model` command generates boilerplate Model classes.
 - `app/Http/Controllers`. Controllers send and receive data from the Model classes.
 
-### Code examples with a blog post
-
 ## 4. WebSocket connection between frontend and backend.
 
 
