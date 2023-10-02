@@ -20,8 +20,8 @@ Read as much as or as little as you want. This guide is meant to provide a gener
 
 **How to move data in backend:**
 1. [API routes are used to connect frontend and backend together by creating url links.](#1-api-routes)
-2. [Controller classes are used to connect backend and databases together.](#2-controllers-connect-backend-and-database)
-3. [Model classes are used to connect database and backend together.](#3-models-connect-between-the-database-and-the-backend)
+2. [Controller classes are used to connect backend and databases together.](#2-controllers)
+3. [Model classes are used to connect database and backend together.](#3-models)
 
 ## 1. API routes
 ### Concepts 
