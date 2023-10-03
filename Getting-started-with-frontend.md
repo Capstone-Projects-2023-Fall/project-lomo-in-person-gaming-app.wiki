@@ -103,6 +103,7 @@ const Greeting = () => {
 export default Greeting;
 ```
 
+Using the terniary operator `{condition ? trueExpression : falseExpression}`:
 ```jsx
 // src/Greeting.js
 
@@ -113,7 +114,6 @@ const Greeting = () => {
 
     return(
         <div>
-            <!-- (condition ? trueExpression : falseExpression) -->
             {isLoggedIn ? <p>Welcome, User!</p> : <p>Please log in.</p>}
         </div>
     );
@@ -122,7 +122,7 @@ const Greeting = () => {
 export default Greeting;
 ```
 
-### State
+### State and API calls
 State allows components to manage and update their own data. Unlike props, which are passed from parent to child and are read-only, state is mutable and controlled by the component itself.
 
 `useState` and `useEffect` are two fundamental hooks in React that allow you to manage state and perform side effects in components.
@@ -149,11 +149,23 @@ export default Counter;
 
 **`useEffect` is used to perform side effects in components. It takes two arguments: a function to run and an array of dependencies. The function runs when the component mounts and whenever any of the dependencies change.**
 
-- **Dependency Array:** When you provide a dependency array as the second argument to useEffect, React will monitor the values in that array. If any of those values change between renders, React will re-run the code inside the useEffect.
+- **How to use in the component:**
     ```jsx
     import React, { useState } from 'react';
 
-    const Counter = () => {
+    const MyComponent = () => {
+        useEffect(() => {
+            // code here
+        }, []);
+
+        return ();
+    }
+
+    export default Counter;
+    ```
+
+- **Dependency Array:** When you provide a dependency array as the second argument to useEffect, React will monitor the values in that array. If any of those values change between renders, React will re-run the code inside the useEffect.
+    ```jsx
     const [count, setCount] = useState(0);
 
     useEffect(() => {
@@ -163,13 +175,10 @@ export default Counter;
 
     return (
         <div>
-        <p>Count: {count}</p>
-        <button onClick={() => setCount(count + 1)}>Increment</button>
+            <p>Count: {count}</p>
+            <button onClick={() => setCount(count + 1)}>Increment</button>
         </div>
     );
-    }
-
-    export default Counter;
     ```
 
 - **Handling State Changes:** You can use useEffect to handle state changes and update the UI accordingly. For example, if you have a counter and you want to display a message when the count changes, you can put the code to update the message inside a useEffect that depends on the count state variable.
@@ -183,7 +192,7 @@ export default Counter;
     }, [count]);
 
     return(
-        <p>{message}</p>
+        <div>{message}</div>
     );
     ```
 
@@ -200,6 +209,6 @@ export default Counter;
     }, []); // Empty dependency array means this effect runs once
 
     return(
-        <p>{data}</p>
+        <div>{data}</div>
     );
     ```
