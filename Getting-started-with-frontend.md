@@ -196,7 +196,7 @@ export default Counter;
     );
     ```
 
-- **Performing Side Effects:** Besides updating the UI, useEffect is commonly used for performing side effects like making API requests, setting up subscriptions, or manipulating the DOM. For example, you can use it to fetch data from an API and update the component's state with the received data.
+- **Performing Side Effects:** Besides updating the UI, useEffect is commonly used for performing side effects like **making API requests**, setting up subscriptions, or manipulating the DOM. For example, you can use it to fetch data from an API and update the component's state with the received data.
     ```jsx
     const [data, setData] = useState("");
 
@@ -206,7 +206,7 @@ export default Counter;
             .then((response) => response.json())
             .then((result) => setData(result))
             .catch((error) => console.error('Error:', error));
-    }, []); // Empty dependency array means this effect runs once
+    }, []); // Empty dependency array means this effect runs once on page load
 
     return(
         <div>{data}</div>
