@@ -46,7 +46,7 @@ For documentation, **make sure you're in the `documentation/` folder**.
 2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
 3. Start up the terminal you want to work with, either in vscode or the terminal app.
    1. (For Windows only) Run `wsl` to start WSL in the terminal you want to work with
-4. Install composer dependencies (composer is a package manager for php)
+4. [Install composer dependencies]() (composer is a package manager for php)
    ```bash
    docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
    ```
