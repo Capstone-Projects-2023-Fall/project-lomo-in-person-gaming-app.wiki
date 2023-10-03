@@ -35,7 +35,7 @@ For documentation, **make sure you're in the `documentation/` folder**.
    4. yarn 1.22+
    5. (Required for Windows machines only) WSL 2
       1. [Install WSL 2](https://www.youtube.com/watch?v=28Ei63qtquQ)
-      2. [Setup Docker Desktop with WSL 2](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers#install-docker-desktop)
+      2. [Setup Docker Desktop with WSL 2](https://docs.docker.com/desktop/wsl/)
 2. **Git clone this repo**
 3. **Setup frontend**
    1. Go to the frontend folder: `cd frontend`
@@ -45,19 +45,21 @@ For documentation, **make sure you're in the `documentation/` folder**.
    2. Install backend dependencies
       1. Start the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
       2. Install composer dependencies (composer is a package manager for php)
-          ```bash
-          docker run --rm \
-            -u "$(id -u):$(id -g)" \
-            -v "$(pwd):/var/www/html" \
-            -w /var/www/html \
-            laravelsail/php82-composer:latest \
-            composer install --ignore-platform-reqs
-
-            # single line
+         - Multiline version
+            ```bash
+            docker run --rm \
+               -u "$(id -u):$(id -g)" \
+               -v "$(pwd):/var/www/html" \
+               -w /var/www/html \
+               laravelsail/php82-composer:latest \
+               composer install --ignore-platform-reqs
+            ```
+         - Single line version
+            ```bash
             docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
-          ```
+            ```
       3. (Optional) Setup an alias for the `sail` command
-         - In order to the `sail` command, it has to be typed out completely `vendor/bin/sail`.
+         - In order to use the `sail` command, it has to be completely typed out: `vendor/bin/sail <command>`
          - If you want to use the `sail` command, you might want to setup an alias.
          - If you want to use `docker` commands and don't care about `sail`, then you might not need to setup an alias. Refer to the **Docker Laravel Commands** guide for executing laravel commands in docker
           ```bash
