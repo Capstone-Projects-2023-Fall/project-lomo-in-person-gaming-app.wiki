@@ -63,7 +63,7 @@ You can either use Docker Desktop's Dashboard or the command line
 2. Make sure that the laravel container is RUNNING
 3. Click into the laravel container
 4. Click the "terminal" tab (for mac users) or the "exec" tab (for windows users)
-5. Run `bash`
+5. Run `bash` to change the shell to bash
 6. Start running commands as if it's your local machine. Meaning, don't use `sail` commands or docker commands, just use the original commands
    - Example: run `php --version` instead of `sail php --verion` or `docker exec -it <container-id/name> php --version`
 
