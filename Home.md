@@ -63,8 +63,8 @@ For documentation, **make sure you're in the `documentation/` folder**.
    1.  For Windows: http://localhost:80
    2.  For Mac: http://localhost
 10. Done!
-   1. To return to your terminal and exit the container's terminal: run `exit`
-   2. To stop the container: from your terminal, run `./vendor/bin/sail down`
+    1.  To return to your terminal and exit the container's terminal: run `exit`
+    2.  To stop the container: from your terminal, run `./vendor/bin/sail down`
 
 #### Troubleshooting for Windows
 If you run `npm install` and get an error about """can't write to `/var/www/html` because of permissions""", then
