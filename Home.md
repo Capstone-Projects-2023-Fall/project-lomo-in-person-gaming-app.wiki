@@ -28,84 +28,88 @@ For backend development, **make sure you're in the `backend/` folder**.
 
 For documentation, **make sure you're in the `documentation/` folder**.
 
-1. **Install required programs** 
-   1. Docker Desktop 4+
-   2. npm 8+
-   3. git 2+
-   4. yarn 1.22+
-   5. (Required for Windows machines only) WSL 2
-      1. [Install WSL 2](https://www.youtube.com/watch?v=28Ei63qtquQ)
-      2. [Setup Docker Desktop with WSL 2](https://docs.docker.com/desktop/wsl/)
-2. **Git clone this repo**
-3. **Setup frontend**
-   1. Go to the frontend folder: `cd frontend`
-   2. Install node dependencies: `npm install`
-4. **Setup backend**
-   1. Go to the backend folder: `cd backend`
-   2. Install backend dependencies
-      1. Start the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
-      2. Install composer dependencies (composer is a package manager for php)
-         - Multiline version
-            ```bash
-            docker run --rm \
-               -u "$(id -u):$(id -g)" \
-               -v "$(pwd):/var/www/html" \
-               -w /var/www/html \
-               laravelsail/php82-composer:latest \
-               composer install --ignore-platform-reqs
-            ```
-         - Single line version
-            ```bash
-            docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
-            ```
-      3. (Optional) Setup an alias for the `sail` command
-         - In order to use the `sail` command, it has to be completely typed out: `vendor/bin/sail <command>`
-         - If you want to use the `sail` command, you might want to setup an alias.
-         - If you want to use `docker` commands and don't care about `sail`, then you might not need to setup an alias. Refer to the **Docker Laravel Commands** guide for executing laravel commands in docker
-          ```bash
-          # you can either run this command from the laravel documentation website
-          alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
+### 1. Install required programs
+1. Docker Desktop 4+
+2. npm 8+
+3. git 2+
+4. yarn 1.22+
+5. (Required for Windows machines only) WSL 2
+   1. [Install WSL 2](https://www.youtube.com/watch?v=28Ei63qtquQ)
+   2. [Setup Docker Desktop with WSL 2](https://docs.docker.com/desktop/wsl/)
+   3. If using Visual Studio Code, [setup WSL 2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the Docker extension and WSL extension into the remote WSL's version of vscode.
+### 2. Git clone the repo
+### 3. Setup frontend
+1. Go to the frontend folder: `cd frontend`
+2. Install node dependencies: `npm install`
+### 4. Setup backend
+1. Go to the backend folder: `cd backend`
+2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
+3. Start up the terminal you want to work with, either in vscode or the terminal app.
+   1. (For Windows only) Run `wsl` to start WSL in the terminal you want to work with
+4. Install composer dependencies (composer is a package manager for php)
+   ```bash
+   docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
+   ```
+5. Run `./vendor/bin/sail up -d` to build the image and start the container
+   1. `-d` = run in detached mode so that it frees up your terminal for continual use
+6. Enter the container's terminal either through your terminal or through the Docker Desktop
+   1. **Through your terminal:** run `docker exec -it backend-laravel.test-1 bash`
+      1. `-it` = interactive
+      2. `backend-laravel.test-1` = the container name, you can find the container name using `docker ps -a`
+   2. **Through Docker Desktop:** Open Docker Desktop Dashboard > click Containers tab on the left > click on the down arrow next to 'backend' > Click the 'laravel.test' container > Click 'exec' tab > Run `bash`
+7. While in the container's terminal, make sure that your `pwd` is `/var/www/html`. This is laravel's working directory.
+8. While in the container's terminal, run `npm install` to install node dependencies.
+9. Go to localhost in your browser, and make sure you see the laravel welcome screen.
+   1.  For Windows: http://localhost:80
+   2.  For Mac: http://localhost
+10. Done!
+   1. To return to your terminal and exit the container's terminal: run `exit`
+   2. To stop the container: from your terminal, run `./vendor/bin/sail down`
 
-          # or you can add this to your ~/.bashrc or ~/.zshrc config files
-          alias sail='vendor/bin/sail'
-          ```
-5. Setup documentation
-   1. Go to `documentation` folder
-   2. Install node dependencies: `yarn install`
+#### Troubleshooting for Windows
+If you run `npm install` and get an error about """can't write to `/var/www/html` because of permissions""", then
+   1. While in the container's terminal, run `chmod -R 775 storage/` to recursively change storage folder's permissions to allow read, write, and execute for your local environment.
+   2. While in the container's terminal, run `chown -R root:root storage/` to recursively change the storage folder's ownership to `root` for your local environment.
+   3. While in the container's terminal, run `php artisan storage:link`. Make sure you get the message `The [public/storage] link has been connected to [storage/app/public].`
+   4. Try to run `npm install` again.
+
+#### (Optional) Setup sail alias
+In order to use the `sail` command, it has to be completely typed out: `./vendor/bin/sail <command>`
+
+**If you want to use the docker commands, don't setup the alias.** Refer to the **Docker Laravel Commands** guide for executing laravel commands in docker.
+
+If you want to use the sail command, then you can use `./vendor/bin/sail` or setup an alias to shortend it to `sail`.
+- To setup the alias run:
+   ```bash
+   alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
+   ```
+
+### 5. Setup docusaurus
+1. Go to `documentation` folder
+2. Install node dependencies: run `yarn install`
 
 ## Run app
-   3. Start the backend server
-      1. Open the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
-      2. Start the docker container
-          ```bash
-          cd backend
-          
-          # you can use sail
-          sail up -d
+1. Start the backend server
+   1. Go to the `backend/` folder: `cd backend`
+   2. Open the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
+   3. Start the docker container:
+      1. Using sail, run `./vendor/bin/sail up -d`
+      2. Using docker commands, run `docker compose up -d`
+2. Start frontend server
+   1. Go to the `frontend/` folder: `cd frontend`
+   2. Run `npm start` to start the development server
+3. Go to http://localhost:3000 to see the frontend server
+4. To see the backend UI:
+   1.  For Windows: http://localhost:80
+   2.  For Mac: http://localhost
 
-          # or use docker commands
-          docker compose up -d
-
-          # -d means to start the container in detached mode so that it's running in the background and doesn't show real time logs in your terminal
-          ```
-   4. Start frontend server
-      ```bash
-      cd frontend
-      npm start
-      ```
-   5. Go to http://localhost:3000 to see the frontend server
-   6. Go to http://localhost/ to see the UI for the backend server (a default Laravel welcome screen)
-      - Note: all API's calls will use the backend server's URL
-
-### Stop running the app
+## Stop running the app
 1. Stop docker
-    ```bash
-    sail down # using sail
-    docker compose down # or using docker
-    ```
+   1. Using sail, run `./vendor/bin/sail down`
+   2. Using docker, run `docker compose down`
 2. Stop the react server: enter `Ctrl+C` into the terminal running the react server.
 
-## Run docusaurus on local machine
+## Run docusaurus
 The official way to run docusaurus is to go into the `documentation/` folder and run `set PROJECT_NAME=lomo && yarn start`. But for some reason, `PROJECT_NAME` is not being set correctly, so it just remains empty and `yarn start` will throw an error.
 
 So here's a hacky way to view docusaurus on your machine without waiting for it to merge into the main branch:
