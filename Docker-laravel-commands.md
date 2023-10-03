@@ -52,13 +52,13 @@ Easiest and surest way is to use the command line
 1. Run `docker ps -a` to show all the containers
 2. Find the container name and copy it
 
-### Execute Laravel commands in docker
+## Execute Laravel commands in docker
 
-#### Access the docker container's command line
+### Access the docker container's command line
 
 You can either use Docker Desktop's Dashboard or the command line
 
-##### Docker Desktop
+#### Docker Desktop
 1. Go to the "containers" tab
 2. Make sure that the laravel container is RUNNING
 3. Click into the laravel container
@@ -66,14 +66,14 @@ You can either use Docker Desktop's Dashboard or the command line
 5. Start running commands as if it's your local machine. Meaning, don't use `sail` commands or docker commands, just use the original commands
    - Example: run `php --version` instead of `sail php --verion` or `docker exec -it <container-id/name> php --version`
 
-##### Command line
+#### Command line
 1. Run `docker exec -it <container-id/name> sh` to enter the command line inside the docker container
    1. `sh` means shell
    2. `-it` means interactive
 2. Start running commands as if it's your local machine. Meaning, don't use `sail` commands or docker commands, just use the original commands
    - Example: run `php --version` instead of `sail php --verion` or `docker exec -it <container-id/name> php --version`
 
-#### Execute `php` commands
+### Execute `php` commands
 `php` is the programming language that laravel uses.
 
 ```bash
@@ -82,7 +82,7 @@ sail php <command> # laravel sail's shorthand command
 docker exec -it <container-id/name> php <command> # docker command
 ```
 
-#### Execute `php artisan` commands
+### Execute `php artisan` commands
 `php artisan` is a code generator command specifically for Laravel. It generates boilerplate templates for files in laravel. For example, you can create a boiler plate template for a Controller file using `php artisan make:controller UserController`. It will automatically create a file called `UserController.php` in the `app/Http/Controller` folder.
 
 ```bash
@@ -91,7 +91,7 @@ sail artisan <command> # laravel sail's shorthand command
 docker exec -it <container-id/name> php artisan <command> # docker command
 ```
 
-#### Execute `composer` commands
+### Execute `composer` commands
 `composer` is a dependency manager library for php similar to how npm is used to manage node libraries.
 
 ```bash
