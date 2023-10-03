@@ -1,5 +1,3 @@
-Checkout the guides on how to get started for frontend and backend on the right side.
-
 Please refer to the class diagrams and the database diagrams for a high-level direction on how each of the files interact with each other on the frontend, backend, and database. Note: the diagrams are subject to change, and the changes would realistically be decided by the people working on those areas.
 
 For frontend development, checkout the **Getting started with frontend** guide.
