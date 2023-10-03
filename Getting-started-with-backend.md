@@ -43,7 +43,7 @@ sequenceDiagram
     component->>api: calls api route
     api->>controller: calls method associated with route to handle the request
     controller->>model: creates new object instance of the model class
-    model->>databse: calls methods to get/set data into/from the databse
+    model->>database: calls methods to get/set data into/from the databse
 ```
 
 **The docker container must be running to develop anything on the backend! It doesn't have to be running all of the time, but it needs to be running to start the server and run commands!**
