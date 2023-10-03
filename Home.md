@@ -1,24 +1,24 @@
 Hi, Team!
 
-Refer to the class diagrams and the database diagrams for a high-level direction on how each of the files interact with each other on the frontend, backend, and database. Note: the diagrams are subject to change, and the changes would realistically be decided by the people working on those areas.
+Refer to the class diagrams and the database diagrams for a high-level direction on how each of the files interact with each other on the frontend, backend, and database.
 
-For frontend development, checkout the **Getting started with frontend** guide.
+**For frontend development, checkout the Getting started with frontend guide.**
 - Uses ReactJS
 - TailwindCSS for styling
 - Laravel Echo library for WebSocket connection
 - ______ library for HTTP API calls
 - Google Maps API to generate the map
 
-For backend development, checkout the **Getting started with backend** guide.
+**For backend development, checkout the Getting started with backend guide.**
 - Uses Laravel for API's
 - Uses MongoDB for database
 - Laravel Echo library for WebSocket
 - Laravel Sanctum for authentication and middleware
 - Uses docker containers to run Laravel and MongoDB database
 
-For Docker commands and Laravel commands, check out the **Docker Laravel Commands** guide.
+**For Docker commands and Laravel commands, check out the Docker Laravel Commands guide.**
 
-For MongoDB data type conversion to PHP, check out the **MongoDB database** guide.
+**For MongoDB data type conversion to PHP, check out the MongoDB database guide.**
 
 ## Setup local machine
 
@@ -36,7 +36,7 @@ For documentation, **make sure you're in the `documentation/` folder**.
 5. (Required for Windows machines only) WSL 2
    1. [Install WSL 2](https://www.youtube.com/watch?v=28Ei63qtquQ)
    2. [Setup Docker Desktop with WSL 2](https://docs.docker.com/desktop/wsl/)
-   3. If using Visual Studio Code, [setup WSL 2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the Docker extension and WSL extension into the remote WSL's version of vscode.
+   3. If using Visual Studio Code, [setup WSL 2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the WSL extension into the remote WSL's version of vscode.
 ### 2. Git clone the repo
 ### 3. Setup frontend
 1. Go to the frontend folder: `cd frontend`
