@@ -48,7 +48,7 @@ sequenceDiagram
     controller->>database: calls methods to interact with db
     controller->>event: calls event
     event->>listener: automatically calls handle()
-    listener->>component: sends updated data through websocket
+    listener->>component: broadcasts changes through websocket channel
 ```
 
 **The docker container must be running to develop anything on the backend! It doesn't have to be running all of the time, but it needs to be running to start the server and run commands!**
