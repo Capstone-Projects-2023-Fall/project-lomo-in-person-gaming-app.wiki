@@ -1,6 +1,6 @@
 Hi, Team!
 
-Please refer to the class diagrams and the database diagrams for a high-level direction on how each of the files interact with each other on the frontend, backend, and database. Note: the diagrams are subject to change, and the changes would realistically be decided by the people working on those areas.
+Refer to the class diagrams and the database diagrams for a high-level direction on how each of the files interact with each other on the frontend, backend, and database. Note: the diagrams are subject to change, and the changes would realistically be decided by the people working on those areas.
 
 For frontend development, checkout the **Getting started with frontend** guide.
 - Uses ReactJS
@@ -33,7 +33,9 @@ For documentation, **make sure you're in the `documentation/` folder**.
    2. npm 8+
    3. git 2+
    4. yarn 1.22+
-   5. (For Windows machines only) Linux subsystem such as WSL
+   5. (Required for Windows machines only) WSL 2
+      1. [Install WSL 2](https://www.youtube.com/watch?v=28Ei63qtquQ)
+      2. [Setup Docker Desktop with WSL 2](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers#install-docker-desktop)
 2. **Git clone this repo**
 3. **Setup frontend**
    1. Go to the frontend folder: `cd frontend`
@@ -44,36 +46,26 @@ For documentation, **make sure you're in the `documentation/` folder**.
       1. Start the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
       2. Install composer dependencies (composer is a package manager for php)
           ```bash
-         # multiline
           docker run --rm \
             -u "$(id -u):$(id -g)" \
             -v "$(pwd):/var/www/html" \
             -w /var/www/html \
             laravelsail/php82-composer:latest \
             composer install --ignore-platform-reqs
-         
-         # single line for powershell (may/may not work on windows)
-          docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
+
+            # single line
+            docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
           ```
       3. (Optional) Setup an alias for the `sail` command
+         - In order to the `sail` command, it has to be typed out completely `vendor/bin/sail`.
+         - If you want to use the `sail` command, you might want to setup an alias.
+         - If you want to use `docker` commands and don't care about `sail`, then you might not need to setup an alias. Refer to the **Docker Laravel Commands** guide for executing laravel commands in docker
           ```bash
           # you can either run this command from the laravel documentation website
           alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
 
           # or you can add this to your ~/.bashrc or ~/.zshrc config files
           alias sail='vendor/bin/sail'
-
-          # or don't setup an alias and use this:
-          vendor/bin/sail 
-
-          # or don't use sail at all and use the docker commands
-          # <container-name> should be backend-laravel.test-1
-          docker exec -it <container-name> <command>
-          docker exec -it <container-name> php artisan
-
-          # or don't use sail or the docker commands and instead use the docker container's command line instead
-          docker exec -it sh # first run this to get inside the docker container's command line
-          php artisan <command> # then run commands as if you it's your local machine
           ```
 5. Setup documentation
    1. Go to `documentation` folder
