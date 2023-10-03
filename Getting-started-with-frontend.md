@@ -24,7 +24,3 @@ This guide is meant to provide a general understand of how React works and start
 ## Conditional rendering
 
 ## State
-
-## API calls
-
-## WebSocket calls
