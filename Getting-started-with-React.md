@@ -202,6 +202,19 @@ export default Counter;
 
     useEffect(() => {
         // This code runs when the component mounts and does not depend on any state or props changes
+
+        // http request options 
+        var requestOptions = {
+            method: 'GET',
+            headers: {
+                "Accept": "text"
+            },
+            redirect: 'follow'
+        };
+            
+        // call the API using fetch, a builtin http-request package
+        // but if we use a different package, we can just use that
+        // the point is that api calls must be in the useEffect() function
         fetch('https://api.example.com/data')
             .then((response) => response.json())
             .then((result) => setData(result))

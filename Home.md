@@ -1,19 +1,17 @@
 Hi, Team!
 
-Refer to the class diagrams and the database diagrams for a high-level direction on how each of the files interact with each other on the frontend, backend, and database.
-
-**For frontend development, checkout the Getting started with frontend guide.**
+**For frontend development, checkout the Getting started with React guide.**
 - Uses ReactJS
 - TailwindCSS for styling
 - Laravel Echo library for WebSocket connection
 - ______ library for HTTP API calls
 - Google Maps API to generate the map
 
-**For backend development, checkout the Getting started with backend guide.**
-- Uses Laravel for API's
+**For backend development, checkout the Getting started with Laravel guide.**
+- Uses Laravel for API backend
 - Uses MongoDB for database
 - Laravel Echo library for WebSocket
-- Laravel Sanctum for authentication and middleware
+- Laravel Sanctum for basic authentication and middleware
 - Uses docker containers to run Laravel and MongoDB database
 
 **For Docker commands and Laravel commands, check out the Docker Laravel Commands guide.**

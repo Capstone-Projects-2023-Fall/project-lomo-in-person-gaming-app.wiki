@@ -10,11 +10,11 @@ For MongoDb data type conversion to PHP, check out the **MongoDB database** guid
 
 **The purpose of the backend is to move data between the frontend and the database.** The backend is the middleman for those two. And most, if not all, of the work in the backend is to create API routes, handle data, get or set data from the database, send or receive data to the frontend using HTTP Requests and/or WebSocket channels.
 
-**Laravel follows the Model-View-Controller (MVC) pattern. A combination of HTTP requests and WebSockets will be used to move data between frontend and database.**
+**Laravel is an MVC framework, so it uses the Model-View-Controller (MVC) pattern. A combination of HTTP requests and WebSockets will be used to move data between frontend and database.**
 - MVC pattern
   - The Model refers to the database. These files can read and write to the database.
   - The View refers to the frontend.
-  - The Controller is the middleman that moves data between the model/database and the view/controller. For example, it receives data from the frontend, processes it, then sends it to the database.
+  - The Controller is the middleman that moves data between the model/database and the view/controller. It handles and processes HTTP requests. For example, it receives data from the frontend, processes it, then sends it to the database.
 - HTTP requests:
     - GET - gets data
     - POST - creates data
@@ -22,16 +22,7 @@ For MongoDb data type conversion to PHP, check out the **MongoDB database** guid
     - PUT - updates data
     - DELETE - deletes data
 
-**How to move data in backend:**
-
-Please refer to the backend class diagram to see how the API, Controller, Model, and WebSocket files are connected together.
-
-1. [API routes are used to connect frontend and backend together by creating url links.](#1-api-routes)
-2. [Controller classes are used to connect backend and databases together.](#2-controllers)
-3. [Model classes are used to connect database and backend together.](#3-models)
-4. [WebSockets are used to push real-time changes to all users without having to refresh the page.](#4-websockets)
-
-**Data flow:**
+**Laravel's expected data flow:**
 ```mermaid
 sequenceDiagram
     participant component as React Component
@@ -50,8 +41,12 @@ sequenceDiagram
     event->>listener: automatically calls handle()
     listener->>component: broadcasts changes through websocket channel
 ```
-
-**The docker container must be running to develop anything on the backend! It doesn't have to be running all of the time, but it needs to be running to start the server and run commands!**
+**IMPORTANT!**
+- The laravel docker container MUST be running to RUN COMMANDS. Otherwise, it doesn't need to be running all the time, unless you want it to.
+- To run laravel commands, it must be done inside the docker container.
+  - Either use the `sail` commands or the `docker` commands to run laravel commands
+  - Or enter the docker container's terminal to run laravel commands
+  - Refer to the Docker and Laravel commands guide
 
 ## 1. API routes
 ### Concepts 
@@ -69,7 +64,7 @@ sequenceDiagram
             return 'Hello, World from Laravel!';
         });
         ```
-- Controller folder `app/Http/Controllers/`: defines methods on how to process the data and sends it to either the frontend or to the database
+- Controller folder `app/Http/Controllers/`: defines methods on how to process the data and sends it to the database.
 
 
 ### Code example with hello world
@@ -87,15 +82,14 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
     // api.php
 
     Route::get('/hello', function (){
-        return 'Hello world from Laravel!';
+        return response()->json(['message': 'Hello world from Laravel!']);
     });
     ```
 2. Test the API (various methods to do so)
     - Go to http://localhost/api/hello in the browser
     - Run `curl http://localhost/api/hello`
     - Use the _Desktop_ version of Postman
-    - Test the API with an API testing library, nock, in React
-3. Call the route from a component in the frontend
+3. Call the route from a component in React
     ```jsx
     // MyComponent.js
 
@@ -109,7 +103,7 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
             var requestOptions = {
                 method: 'GET',
                 headers: {
-                    "Accept": "text"
+                    "Accept": "application/json"
                 },
                 redirect: 'follow'
             };
@@ -155,14 +149,10 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
 ### Code example with hello world
 This simple API route displays hello world, but calls the method from a controller. The route is public and doesn't use any middleware.
 
-1. Generate a boilerplate Controller file with the `php artisan` command **in the docker container** (use sail or docker command)
-    ```shell
-    # using the sail command
-    sail artisan make:controller HelloController
-
-    # using the docker command
-    docker exec -it backend-laravel.test-1 php artisan make:controller HelloController
-    ```
+1. Generate a boilerplate Controller file with the `php artisan` command **in the docker container**
+   1. Using the sail command: run `sail artisan make:controller HelloController`
+   2. Using the docker command: run `docker exec -it backend-laravel.test-1 php artisan make:controller HelloController`
+   3. Using container's terminal: run `php artisan make:controller HelloController`
 2. Inside the `app/Http/Controllers/HelloController.php` file, create a method to display "Hello, World" to the frontend
     ```php
     // HelloController.php
@@ -184,22 +174,25 @@ This simple API route displays hello world, but calls the method from a controll
         }
     }
     ```
-3. Define API routes for hello and map them to the methdos in the `HelloController`
+3. Define API routes for hello and map them to the methods in the `HelloController`
     ```php
     // api.php
     use App\Http\Controllers\HelloController;
 
     Route::get('/hello', [HelloController::class, 'show']);
     ```
-4. Test the API
+4. Test the API (various methods to do so)
+    - Go to http://localhost/api/hello in the browser
+    - Run `curl http://localhost/api/hello`
+    - Use the _Desktop_ version of Postman
 
 
 ## 3. Models
 ### Concepts
 - Models are responsible for interacting with the database, such as retrieving data, updating records, or creating new records. 
 - When getting data from the database, Models will also convert the database's data type into php data types.
-- All models have `protected fillable = []` which lists all the fields in the database table.
-- All models must have getter and setter methods for each field in the database table.
+- All models already have `protected fillable = []` which lists all the fields in the database table.
+- All models needs getter and setter methods for each field in the database table to retrieve and send data to the database.
 
 ### Files and folders
 - `app/Models` folder contains all of the Model files.
