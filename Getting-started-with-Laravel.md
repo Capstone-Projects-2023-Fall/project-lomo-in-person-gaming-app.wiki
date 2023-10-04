@@ -192,14 +192,14 @@ This simple API route displays hello world, but calls the method from a controll
 - Models are responsible for interacting with the database, such as retrieving data, updating records, or creating new records. 
 - When getting data from the database, Models will also convert the database's data type into php data types.
 - All models already have `protected fillable = []` which lists all the fields in the database table.
-- All models needs getter and setter methods for each field in the database table to retrieve and send data to the database.
+- All models need getter and setter methods for each field in the database table to retrieve and send data to the database.
 
 ### Files and folders
 - `app/Models` folder contains all of the Model files.
     - `php artisan make:model` command generates boilerplate Model classes
     - Naming convention: uses the singular form of the database table name to automatically connect to the database
       - For example, if you have a `User.php` model, Laravel will, by default, assume that it corresponds to a "users" table in the database.
-- `app/Http/Controllers`. Controllers send and receive data from the Model classes.
+- `app/Http/Controllers`. Controllers create an object instance of the Model class to send data to the database.
 
 ### Code example with a tweet
 
