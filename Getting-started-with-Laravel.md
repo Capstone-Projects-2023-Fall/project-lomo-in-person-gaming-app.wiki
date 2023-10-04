@@ -196,8 +196,9 @@ This simple API route displays hello world, but calls the method from a controll
 
 ### Files and folders
 - `app/Models` folder contains all of the Model files.
-    - The `php artisan make:model` command generates boilerplate Model classes.
-    - Model classes conventionally have the same name as the database table that it's interacting with
+    - `php artisan make:model` command generates boilerplate Model classes
+    - Naming convention: uses the singular form of the database table name to automatically connect to the database
+      - For example, if you have a `User.php` model, Laravel will, by default, assume that it corresponds to a "users" table in the database.
 - `app/Http/Controllers`. Controllers send and receive data from the Model classes.
 
 ### Code example with a tweet
