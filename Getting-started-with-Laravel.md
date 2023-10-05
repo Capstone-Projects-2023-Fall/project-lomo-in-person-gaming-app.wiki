@@ -78,7 +78,7 @@ php artisan make:model ModelName
 ```bash
 php artisan make:controller ControllerName --resource
 ```
-- `--resource`: generates all of the skeleton CRUD methods for you
+- `--resource`: generates skeletons of all the CRUD methods for you. without the option, it just generates the boilerplate file
 
 **Generate events and event listeners**
 
