@@ -10,7 +10,6 @@ Hi, Team!
 **For backend development, checkout the Getting started with Laravel guide.**
 - Uses Laravel for API backend
 - Uses MongoDB for database
-- Uses docker containers to run Laravel and MongoDB database
 - Uses Middleware to create private API routes
   - needs to choose between Laravel Sanctum (basic authetication for SPA's) or Laravel Passport (uses OAuth2, industry grade authentication, built to have the API be used by the public)
 - uses WebSockets to push real-time changes
