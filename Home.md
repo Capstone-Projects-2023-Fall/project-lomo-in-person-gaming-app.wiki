@@ -3,16 +3,18 @@ Hi, Team!
 **For frontend development, checkout the Getting started with React guide.**
 - Uses ReactJS
 - TailwindCSS for styling
-- Laravel Echo library for WebSocket connection
-- ______ library for HTTP API calls
+- Uses a http-request library to make HTTP API calls
+  - needs to pick one
 - Google Maps API to generate the map
 
 **For backend development, checkout the Getting started with Laravel guide.**
 - Uses Laravel for API backend
 - Uses MongoDB for database
-- Laravel Echo library for WebSocket
-- Laravel Sanctum for basic authentication and middleware
 - Uses docker containers to run Laravel and MongoDB database
+- Uses Middleware to create private API routes
+  - needs to choose between Laravel Sanctum (basic authetication for SPA's) or Laravel Passport (uses OAuth2, industry grade authentication, built to have the API be used by the public)
+- uses WebSockets to push real-time changes
+  - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
 
 **For Docker commands and Laravel commands, check out the Docker Laravel Commands guide.**
 
