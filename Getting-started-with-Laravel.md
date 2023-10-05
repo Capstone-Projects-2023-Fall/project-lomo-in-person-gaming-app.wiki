@@ -12,7 +12,7 @@ This guide is meant to provide a general understand of how the backend works and
 - uses WebSockets to push real-time changes
   - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
 - uses Middleware to create private API routes
-  - needs to choose between Laravel Sanctum (basic authetication for SPA's) or Laravel Passport (uses OAuth2, industry grade authentication, built to have the API be used by the public)
+  - needs to choose between Laravel Sanctum (basic authetication for SPA's) or Laravel Passport (uses OAuth2, industry grade authentication, built to have the API be used by 3rd parties)
 
 ## Concepts
 - Laravel is an MVC framework, so it follows and uses the MVC pattern
