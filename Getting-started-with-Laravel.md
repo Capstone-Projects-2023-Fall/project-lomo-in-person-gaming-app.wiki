@@ -40,6 +40,7 @@ This guide is meant to provide a general understand of how the backend works and
 - `app/Event/`: triggers websocket event
 - `app/Listener/`: sends data through websocket when event is triggered
 - `app/Providers/EventServiceProvider.php`: a file to register events and event listeners so that Laravel can use them and recognize them
+- And more to be discovered
 
 ## Resource links
 - [Laravel Routing doc](https://laravel.com/docs/10.x/routing)
@@ -58,28 +59,29 @@ We can use the `php artisan` commands to generate boilerplate files in Laravel.
 
 **Generate 3 files at once: Models, Migration, and Controllers**
 ```bash
-php artisan make:model <ModelName> -mc
+php artisan make:model ModelName -mc
 ```
 - `-m` = make migration using model name
 - `-c` = make controller using model name
 
-Example files generated with <ModelName> = User:
+Example files generated with ModelName = User:
 - Model: User
 - Controller: UserController
 - Migration: create_users_table
 
 **Generate models only**
 ```bash
-php artisan make:model <ModelName>
+php artisan make:model ModelName
 ```
 
 **Generate controllers only**
 ```bash
-php artisan make:controller <ControllerName> --resource
+php artisan make:controller ControllerName --resource
 ```
 - `--resource`: generates all of the skeleton CRUD methods for you
 
 **Generate events and event listeners**
+
 For more info, read the [Laravel event and event listener docs](https://laravel.com/docs/10.x/events)
 
 First, add listeners and events to the `app/Providers/EventServiceProvider` file, then use the `event:generate` Artisan command. 
