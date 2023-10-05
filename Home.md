@@ -1,5 +1,3 @@
-Hi, Team!
-
 **For frontend development, checkout the Getting started with React guide.**
 - Uses ReactJS
 - TailwindCSS for styling
