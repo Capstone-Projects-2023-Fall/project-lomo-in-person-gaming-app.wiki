@@ -128,7 +128,7 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
     import { useEffect, useState } from 'react'
 
     function MyComponent() => {
-        const [hello, setHello] = useState("");
+        const [hello, setHello] = useState("hello");
 
         useEffect(() => {
             // http request options 
@@ -141,13 +141,14 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
             };
             
             // call the API using fetch, a builtin http-request package
-            // but if we use a different package, we can just use that
+            // when using a different package, we can just use that
             // the point is that api calls must be in the useEffect() function
             fetch("http://localhost/api/hello", requestOptions)
-                .then(response => response.text())
-                .then(result => {
-                    console.log(result)
-                    setHello(result) // save the response from the server
+                .then(response => response.json())
+                .then(response => {
+                    let message = JSON.stringify(response.message);
+                    console.log(message);
+                    setHello(message);
                 })
                 .catch(error => console.log('error', error));
         }, []);
