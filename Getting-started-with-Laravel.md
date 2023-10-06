@@ -6,7 +6,7 @@ This guide is meant to provide a general understand of how the backend works and
 
 **For MongoDb data type conversion to PHP, check out the MongoDB database guide.**
 
-## The gist backend
+## The gist of backend
 - purpose of backend is to receive data from the frontend and send to it the database and return data to the frontend
 - uses Laravel as the API backend
 - uses WebSockets to push real-time changes
