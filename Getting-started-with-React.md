@@ -217,7 +217,10 @@ export default Counter;
         // the point is that api calls must be in the useEffect() function
         fetch('https://api.example.com/data')
             .then((response) => response.json())
-            .then((result) => setData(result))
+            .then((result) => {
+                let data = JSON.stringify(result);
+                setData(data);
+            })
             .catch((error) => console.error('Error:', error));
     }, []); // Empty dependency array means this effect runs once on page load
 
