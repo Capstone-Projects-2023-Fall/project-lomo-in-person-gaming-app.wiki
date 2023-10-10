@@ -107,17 +107,7 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
 2. Stop the react server: enter `Ctrl+C` into the terminal running the react server.
 
 ## Run docusaurus
-The official way to run docusaurus is to go into the `documentation/` folder and run `set PROJECT_NAME=lomo && yarn start`. But for some reason, `PROJECT_NAME` is not being set correctly, so it just remains empty and `yarn start` will throw an error.
-
-So here's a hacky way to view docusaurus on your machine without waiting for it to merge into the main branch:
-
-**NOTE: BE CAREFUL. DO. NOT. 'GIT COMMIT' OR 'GIT ADD' ANY CHANGES TO THE `docusaurus.config.js` FILE!**
-
-1. `cd documentation`
-2. Open `docusaurus.config.js`
-3. Comment out `const title = ''+process.env.PROJECT_NAME.replaceAll('-',' ').split(' ').map((word) => { return word[0].toUpperCase() + word.substring(1); }).join(' ');`
-1. Underneath it, add `const title='lomo'`
-2. Save the file
-3. Run `yarn start`
-4. Go to http://localhost:3000 to view the docusarus website
-5. Run `git checkout -- docusaurus.config.js` to discard the changes.
+Go into the `documentation/` folder and run:
+```bash
+export PROJECT_NAME=project-lomo-in-person-gaming-app && yarn start
+```
