@@ -1,7 +1,5 @@
 # Contributing
 
-All contributions are appreciated and help support the project!
-
 If you would like to contribute to this project, please git clone this repo and setup your machine following the instructions below.
 
 LOMO is a full-stack, mobile-first web app using **ReactJS and Tailwind CSS** for the frontend, a **dockerized Laravel PHP** as the API backend, and **MongoDB** as the database.
@@ -101,12 +99,12 @@ If you want to use the sail command, then you can continue to use `./vendor/bin/
    ```
 3. Go to https://localhost:3000 to see the frontend server
 
-#### Stop running the app
-1. Stop docker
+### Stop running the app
+1. **Stop docker**
    ```bash
    ./vendor/bin/sail down
    ```
-2. Stop the react server: enter `Ctrl+C` into the terminal running the react server.
+2. **Stop the react server**: enter `Ctrl+C` into the terminal running the react server.
 
 ### Run docusaurus
 Go into the `documentation/` folder and run:
