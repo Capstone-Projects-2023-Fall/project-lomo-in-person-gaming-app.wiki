@@ -61,7 +61,6 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
    ./vendor/bin/sail up -d
    ```
 6. Go to http://localhost in your browser to view the backend UI
-7. Done!
 
 To stop the container: from your terminal, run `./vendor/bin/sail down`
 
