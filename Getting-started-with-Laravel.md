@@ -40,17 +40,26 @@ For MongoDB data type conversion to PHP, check out the **MongoDB datatype conver
   - API routes must be routed through middleware to make them private, called "authenticating routes/API's"
 
 ## Files and folders
-- `routes/api.php`: creates routes to receive data from the backend
-- `app/Http/Controllers/`: Controllers defines methods on how to process the data and sends it to the database. Each method is associated with a specific route.
-- `app/Models/`: Models interact with the database
+
+**For API's:**
+- `routes/api.php`: creates routes to receive data from the backend and maps each route to a Controller method
+- `app/Http/Controllers/`: defines methods on how to process the data and sends it to the database.
+
+**For databases:**
+- `app/Models/`: lists table fields and they should be accessed
   - Naming convention: the singular form of the table
   - the model class will know which database table to use based on the model name. For the `Book` class, the table `books` will be used.
-- `database/migrations/`: ???? might need this to interact with the database as well. it stores the schemas for each table in the database.
+- `database/migrations/`: converts the php datatype into the MongoDB datatype
+- `config/database.php`: configures Laravel to use MongoDB
+- `.env`: configures Laravel to use MongoDB
+
+**For WebSockets:**
 - `app/Event/`: triggers websocket event
 - `app/Listener/`: sends data through websocket when event is triggered
 - `app/Providers/EventServiceProvider.php`: a file to register events and event listeners so that Laravel can use them and recognize them
+
+**For testing:**
 - `app/tests/Feature`: all the feature test files
-- And more to be discovered
 
 
 ## Commands
