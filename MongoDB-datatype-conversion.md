@@ -1,8 +1,5 @@
-**Please refer to the database diagram for database schemas, tables, and fields.**
+Please refer to the database diagram for database tables and fields.
 
-**Note: the database diagram is subject to change, and realistically would ultimately be decided by the database team.**
-
-## MongoDB datatype conversion
 - **String**: Converted to PHP string.
 - **Integer (Int32)**: Converted to PHP integer.
 - **Long (Int64)**: Converted to PHP float for 64-bit integers (since PHP's `int` is 32-bit).
