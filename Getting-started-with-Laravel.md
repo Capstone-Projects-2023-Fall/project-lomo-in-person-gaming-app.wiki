@@ -55,9 +55,7 @@ This guide is meant to provide a general understand of how the backend works and
 - [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
 - [Laravel Testing docs](https://laravel.com/docs/10.x/testing)
 
-## Code
-
-### Generate files and run tests
+## Generate files and Run tests
 
 We don't actually need to manually create any files in Laravel. We can use the `php artisan` commands to generate boilerplate files in Laravel.
 
@@ -110,6 +108,8 @@ This command will generate any events or listeners that are listed in your Event
 ```bash
 php artisan event:generate EventName
 ```
+
+## Code
 
 ### Creating API routes
 
