@@ -144,4 +144,4 @@ To report any issues and/or bugs, please open an issue and include the following
 - What browser you were using and what version was it
 - What your operating system is
 
-If you would like to make a feature request, please include in the title "Feature request:". For example, "Feature request: add light mode".
+If you would like to make a feature request, please include in the title "Feature request:". For example, "Feature request: add dark mode".
