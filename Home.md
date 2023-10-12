@@ -81,7 +81,7 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
    ```bash
    ./vendor/bin/sail up -d
    ```
-2. **Start frontend server**
+2. **Start frontend development server**
    ```bash
    npm start
    ```
