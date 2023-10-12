@@ -41,6 +41,8 @@ For MongoDB data type conversion to PHP, check out the **MongoDB datatype conver
 
 ## Files and folders
 
+We don't actually need to manually create any files in Laravel. We can use the `sail artisan` commands to scaffold files for us in. Check out the **Laravel Commands** section on how to generate files.
+
 **For API's:**
 - `routes/api.php`: creates routes to receive data from the backend and maps each route to a Controller method
 - `app/Http/Controllers/`: defines methods on how to process the data and sends it to the database.
@@ -73,7 +75,7 @@ sail artisan test
 
 ### Generate files
 
-We don't actually need to manually create any files in Laravel. We can use the `sail artisan` commands to generate boilerplate files in Laravel.
+We don't actually need to manually create any files in Laravel. We can use the `sail artisan` commands to scaffold files for us in.
 
 **Generate 3 files at once: Models, Migration, and Controllers:**
 ```bash
