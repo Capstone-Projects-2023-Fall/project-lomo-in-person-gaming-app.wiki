@@ -69,7 +69,7 @@ In order to use the `sail` command, it has to be completely typed out: `./vendor
 
 **If you want to use the docker commands, don't setup the alias.** Refer to the **Exceute commands in conatiner** guide for executing laravel commands in docker. For simplicity, all guides will use `sail` commands.
 
-If you want to use the sail command, then you can use `./vendor/bin/sail` or setup an alias to shortend it to `sail`.
+If you want to use the sail command, then you can continue to use `./vendor/bin/sail` or setup an alias to shortend it to `sail`.
 - To setup the alias run:
    ```bash
    alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
