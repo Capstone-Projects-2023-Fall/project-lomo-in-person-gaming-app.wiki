@@ -7,7 +7,7 @@ This guide is meant to provide a general understand of how the backend works and
 **For MongoDb data type conversion to PHP, check out the MongoDB database guide.**
 
 ## The gist of backend
-- purpose of backend is to receive data from the frontend and send to it the database and return data to the frontend
+- purpose of backend is move data between the frontend and database
 - uses Laravel as the API backend
 - uses WebSockets to push real-time changes
   - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
@@ -32,13 +32,6 @@ This guide is meant to provide a general understand of how the backend works and
 
 ## Files and folders
 - `routes/api.php`: creates routes to receive data from the backend
-    - Routes created in this file will build on top of the `/api/` route. Example: http:/localhost/api/hello
-        ```php
-        // full route: http://localhost/api/hello
-        Route::get('/hello', function (){
-            return 'Hello, World from Laravel!';
-        });
-        ```
 - `app/Http/Controllers/`: Controllers defines methods on how to process the data and sends it to the database. Each method is associated with a specific route.
 - `app/Models/`: Models interact with the database
   - Naming convention: the singular form of the table
