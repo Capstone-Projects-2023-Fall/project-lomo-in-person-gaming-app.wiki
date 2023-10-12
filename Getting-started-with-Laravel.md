@@ -125,15 +125,17 @@ php artisan event:generate EventName
 Route::<httpRequest>('/url', functionToHandleData())
 ```
 
-Courtesy of Professor Applebaum. This simple API creates a hello world route that can be called from the frontend. I've already created the `/api/hello` GET route, so you can test it if you want to. The route is public and is not authenticated. 
+Courtesy of Professor Applebaum. This simple API creates a public hello world route that can be called from the frontend. 
 
-```php
-// api.php
+All routes created in the `api.php` file will build on the `/api/` route. For example, the full '/hello' route will be https://localhost/api/hello. On the frontend, it will be called using only the subpage url `/api/hello`.
 
-Route::get('/hello', function (){
-    return response()->json(['message': 'Hello world from Laravel!']);
-});
-```
+    ```php
+    // api.php
+
+    Route::get('/hello', function (){
+        return response()->json(['message': 'Hello world from Laravel!']);
+    });
+    ```
 
 **Test the GET API request (various methods to do so)**
   - Go to http://localhost/api/hello in the browser
@@ -141,6 +143,7 @@ Route::get('/hello', function (){
   - Use the _Desktop_ version of Postman
 
 **Call route from a component in React**
+
 ```jsx
 // MyComponent.js
 
