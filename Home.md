@@ -8,14 +8,13 @@
 **For backend development, checkout the Getting started with Laravel guide.**
 - Uses Laravel for API backend
 - Uses MongoDB for database
-- Uses Middleware to create private API routes
-  - needs to choose between Laravel Sanctum (basic authetication for SPA's) or Laravel Passport (uses OAuth2, industry grade authentication, built to have the API be used by 3rd parties)
+- Uses Laravel Sanctum as the middleware to authenticate API routes
 - uses WebSockets to push real-time changes
   - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
 
-**For Docker commands and Laravel commands, check out the Docker Laravel Commands guide.**
+**For executing commands in the Docker container, check out the Execute commands in container guide.**
 
-**For MongoDB data type conversion to PHP, check out the MongoDB database guide.**
+**For MongoDB data type conversion to PHP, check out the MongoDB datatype conversions guide.**
 
 ## Setup local machine
 
@@ -27,7 +26,7 @@ For documentation, **make sure you're in the `documentation/` folder**.
 
 ### 1. Install required programs
 1. Docker Desktop 4+
-2. npm 8+
+2. node 18+ and npm 8+
 3. git 2+
 4. yarn 1.22+
 5. (Required for Windows machines only) WSL 2
@@ -43,32 +42,40 @@ For documentation, **make sure you're in the `documentation/` folder**.
 2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
 3. Start up the terminal you want to work with, either in vscode or the terminal app.
    1. (For Windows only) Run `wsl` to start WSL in the terminal you want to work with
-4. [Install composer dependencies]() (composer is a package manager for php)
+4. Install composer dependencies (composer is a package manager for php)
    ```bash
    docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
    ```
-5. Run `./vendor/bin/sail up -d` to build the image and start the container
+5. Copy the `.env.example` file and name it `.env` **!important**
+6. Run `./vendor/bin/sail up -d` to build the image and start the container
    1. `-d` = run in detached mode so that it frees up your terminal for continual use
-6. Enter the container's terminal either through your terminal or through the Docker Desktop
-   1. **Through your terminal:** run `docker exec -it backend-laravel.test-1 bash`
-      1. `-it` = interactive
-      2. `backend-laravel.test-1` = the container name, you can find the container name using `docker ps -a`
-   2. **Through Docker Desktop:** Open Docker Desktop Dashboard > click Containers tab on the left > click on the down arrow next to 'backend' > Click the 'laravel.test' container > Click 'exec' tab > Run `bash`
-7. While in the container's terminal, make sure that your `pwd` is `/var/www/html`. This is laravel's working directory.
-8. While in the container's terminal, run `npm install` to install node dependencies.
-9. Go to localhost in your browser, and make sure you see the laravel welcome screen.
-   1.  For Windows: http://localhost:80
-   2.  For Mac: http://localhost
-10. Done!
-    1.  To return to your terminal and exit the container's terminal: run `exit`
-    2.  To stop the container: from your terminal, run `./vendor/bin/sail down`
+7. Go to http://localhost in your browser to view the backend UI
+8. Done!
+    1.  To stop the container: from your terminal, run `./vendor/bin/sail down`
 
 #### Troubleshooting for Windows
-If you run `npm install` and get an error about """can't write to `/var/www/html` because of permissions""", then
-   1. While in the container's terminal, run `chmod -R 775 storage/` to recursively change storage folder's permissions to allow read, write, and execute for your local environment.
-   2. While in the container's terminal, run `chown -R root:root storage/` to recursively change the storage folder's ownership to `root` for your local environment.
-   3. While in the container's terminal, run `php artisan storage:link`. Make sure you get the message `The [public/storage] link has been connected to [storage/app/public].`
-   4. Try to run `npm install` again.
+If you get a **PERMISSIONS** type error for `/var/www/html/storage`, you need to change the permissions and owner of the `storage/` folder.
+
+In the container's terminal (Docker Desktop Dashboard > "Containers" tab > laravel.test > "exec" tab), run these commands in order:
+
+```bash
+# enter the bash command line
+bash
+
+# recursively change permissions on storage to allow read,write,execute for owner and group
+chmod -R 775 storage/
+
+# recursively change owner and group to root
+chown -R root:root storage/
+
+# setup the storage link between storage/ and public/storage folders
+php artisan storage:link
+
+# clear the cache and config
+php artisan cache:clear
+php artisan config:clear
+```
+
 
 #### (Optional) Setup sail alias
 In order to use the `sail` command, it has to be completely typed out: `./vendor/bin/sail <command>`
