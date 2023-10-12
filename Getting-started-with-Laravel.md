@@ -11,9 +11,9 @@ To learn more about Laravel, consult the Laravel docs.
 - [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
 - [Laravel Testing docs](https://laravel.com/docs/10.x/testing)
 
-**For executing commands in the Docker container, check out the Execute commands in container guide.**
+This guide will use the `sail` command. For docker commands, check out the **Execute commands in container** guide.
 
-**For MongoDB data type conversion to PHP, check out the MongoDB datatype conversions guide.**
+For MongoDB data type conversion to PHP, check out the **MongoDB datatype conversions** guide.
 
 ## The gist of backend
 - Purpose of backend is move data between the frontend and database
@@ -53,16 +53,22 @@ To learn more about Laravel, consult the Laravel docs.
 - And more to be discovered
 
 
-## Resource links
+## Commands
 
+This guide will use the `sail` command. For the docker commands, check out the **Excecuting commands in container** guide.
 
-## Generate files and Run tests
+### Run ALL tests
+```bash
+sail artisan test
+```
 
-We don't actually need to manually create any files in Laravel. We can use the `php artisan` commands to generate boilerplate files in Laravel.
+### Generate files
+
+We don't actually need to manually create any files in Laravel. We can use the `sail artisan` commands to generate boilerplate files in Laravel.
 
 **Generate 3 files at once: Models, Migration, and Controllers:**
 ```bash
-php artisan -mrc make:model ModelName
+sail artisan -mrc make:model ModelName
 ```
 - `-m` = make migration using model name
 - `-c` = make controller using model name and connect it to the model class
@@ -78,23 +84,23 @@ Example files generated with ModelName = User:
 Feature test files will be generated in the `app/tests/Feature/` folder.
 
 ```bash
-php artisan make:test FeatureTestName
+sail artisan make:test FeatureTestName
 ```
 
 **Run ALL tests in Laravel:**
 
 ```bash
-php artisan test
+sail artisan test
 ```
 
 **Generate models only:**
 ```bash
-php artisan make:model ModelName
+sail artisan make:model ModelName
 ```
 
 **Generate controllers only:**
 ```bash
-php artisan make:controller ControllerName --resource
+sail artisan make:controller ControllerName --resource
 ```
 - `--resource`: generates skeletons of all the CRUD methods for you. without the option, it just generates the boilerplate file
 
@@ -107,7 +113,7 @@ First, add listeners and events to the `app/Providers/EventServiceProvider` file
 This command will generate any events or listeners that are listed in your EventServiceProvider that do not already exist:
 
 ```bash
-php artisan event:generate EventName
+sail artisan event:generate EventName
 ```
 
 ## Code
@@ -190,7 +196,7 @@ This simple API example will get user from the database and create user and inse
 
 **Generate all MVC files and connect them together:**
 ```bash
-php artisan -mrc make:model User
+sail artisan -mrc make:model User
 ```
 
 **Create the HTTP requests for the /users route and map them to the functions in the UserController:**
@@ -308,18 +314,12 @@ Feature tests will be testing the [Use Cases](https://capstone-projects-2023-fal
 
 **To run tests:**
 ```bash
-php artisan test
-
-# using the sail command
-sail artisan test 
-
-# using the docker command
-docker exec -it backend-laravel.test-1 php artisan test 
+sail artisan test
 ```
 
 **To create tests:**
 
-Find the feature test to see if it's already created under `app/tests/Feature`. Otherwise, generate a new test using `php artisan make:test FeatureTestName`.
+Find the feature test to see if it's already created under `app/tests/Feature`. Otherwise, generate a new test using `sail artisan make:test FeatureTestName`.
 
 ```php
 // CreateBeaconTest.php
