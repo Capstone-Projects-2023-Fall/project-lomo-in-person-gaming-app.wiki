@@ -26,10 +26,10 @@ For documentation, **make sure you're in the `documentation/` folder**.
 
 ### 1. Install required programs
 1. Docker Desktop 4+
-2. node 18+ and npm 8+
+2. node 18.18+ and npm 8+
 3. git 2+
 4. yarn 1.22+
-5. (Required for Windows machines only) WSL 2
+5. (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS (Jammy Jellyfish)
    1. [Install WSL 2](https://www.youtube.com/watch?v=28Ei63qtquQ)
    2. [Setup Docker Desktop with WSL 2](https://docs.docker.com/desktop/wsl/)
    3. If using Visual Studio Code, [setup WSL 2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the WSL extension into the remote WSL's version of vscode.
