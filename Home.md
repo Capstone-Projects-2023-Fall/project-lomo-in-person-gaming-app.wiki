@@ -107,7 +107,7 @@ Go into the `documentation/` folder and run:
 export PROJECT_NAME=project-lomo-in-person-gaming-app && yarn start
 ```
 
-## Troubleshooting for Windows
+## Troubleshooting for setting up the backend on Windows 
 If you **CANNOT RUN THE DOCKER COMMAND TO INSTALL COMPOSER DEPENDENCIES**, (supported solution) you must git clone the project in the WSL's virtual machine instead of crossing over to the Windows files and folders. 
 - (Unsuported solution) If you wish to use the repo on your Windows filesystem AND already have PHP 8.2.10 and composer installed on your development machine, then run `composer install --ignore-platform-reqs` to install the composer dependencies. Just remember to use the `sail` or `docker` commands when running any `php` or `composer` commands AFTER the Docker container is setup so that the commands run inside the docker container and NOT on your machine! 
 
