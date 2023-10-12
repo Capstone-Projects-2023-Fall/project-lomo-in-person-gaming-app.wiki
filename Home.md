@@ -1,3 +1,9 @@
+# Contributing
+
+All contributions are appreciated and help support the project!
+
+If you would like to contribute to this project, please git clone this repo and setup your machine following the instructions below.
+
 LOMO is a full-stack, mobile-first web app using **ReactJS and Tailwind CSS** for the frontend, a **dockerized Laravel PHP** as the API backend, and **MongoDB** as the database.
 
 For frontend development, checkout the **Getting started with React** guide.
@@ -82,7 +88,9 @@ If you want to use the sail command, then you can continue to use `./vendor/bin/
    yarn install
    ```
 
-## Run app
+## Run
+
+### Run the app
 1. **Start the backend server**
    ```bash
    ./vendor/bin/sail up -d
@@ -93,14 +101,14 @@ If you want to use the sail command, then you can continue to use `./vendor/bin/
    ```
 3. Go to https://localhost:3000 to see the frontend server
 
-### Stop running the app
+#### Stop running the app
 1. Stop docker
    ```bash
    ./vendor/bin/sail down
    ```
 2. Stop the react server: enter `Ctrl+C` into the terminal running the react server.
 
-## Run docusaurus
+### Run docusaurus
 Go into the `documentation/` folder and run:
 ```bash
 export PROJECT_NAME=project-lomo-in-person-gaming-app && yarn start
@@ -129,3 +137,13 @@ php artisan storage:link
 php artisan cache:clear
 php artisan config:clear
 ```
+
+## Issues and feature requests
+To report any issues and/or bugs, please open an issue and include the following information so we can better understand and solve the problem:
+
+- State what the issue is
+- What did you do to encounter this issue so that we can replicate it
+- What browser you were using and what version was it
+- What your operating system is
+
+If you would like to make a feature request, please include in the title "Feature request:". For example, "Feature request: add light mode".
