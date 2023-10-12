@@ -25,6 +25,10 @@ This guide is meant to provide a general understand of how the backend works and
     - PATCH - updates some data
     - PUT - updates data
     - DELETE - deletes data
+- API routes:
+  - Routes are basically subpage urls. For example, `/images` is a subpage route for `google.com/images`.
+  - API routes are links that are specifically used for sending data to and from the server and requires authentication to access the link/route.
+  - API routes must be routed through middleware to make them private, called "authenticating routes/API's"
 
 ## Files and folders
 - `routes/api.php`: creates routes to receive data from the backend
@@ -113,10 +117,7 @@ This command will generate any events or listeners that are listed in your Event
 php artisan event:generate
 ```
 
-### API routes
-- Routes are basically subpage urls. For example, `/images` is a subpage route for `google.com/images`.
-- API routes are links that are specifically used for sending data to and from the server and requires authentication to access the link/route.
-- API routes must be routed through middleware to make them private.
+### Calling API's
 
 **Route syntax:**
 ```php
@@ -126,58 +127,62 @@ Route::<httpRequest>('/url', functionToHandleData())
 
 Courtesy of Professor Applebaum. This simple API creates a hello world route and displays it on the frontend. The route is public and doesn't use any middleware.
 
-1. **Define a public route in the backend**
-    ```php
-    // api.php
+**Define a public route in the backend**
 
-    Route::get('/hello', function (){
-        return response()->json(['message': 'Hello world from Laravel!']);
-    });
-    ```
-2. **Test the GET API request (various methods to do so)**
-    - Go to http://localhost/api/hello in the browser
-    - Run `curl http://localhost/api/hello`
-    - Use the _Desktop_ version of Postman
-3. **Call the route from a component in React**
-    ```jsx
-    // MyComponent.js
+I've already created the `/api/hello` GET route, so you can test it if you want to.
 
-    import { useEffect, useState } from 'react'
+```php
+// api.php
 
-    function MyComponent() => {
-        const [hello, setHello] = useState("hello");
+Route::get('/hello', function (){
+    return response()->json(['message': 'Hello world from Laravel!']);
+});
+```
 
-        useEffect(() => {
-            // http request options 
-            var requestOptions = {
-                method: 'GET',
-                headers: {
-                    "Accept": "application/json"
-                },
-                redirect: 'follow'
-            };
-            
-            // call the API using fetch, a builtin http-request package
-            // when using a different package, we can just use that
-            // the point is that api calls must be in the useEffect() function
-            fetch("http://localhost/api/hello", requestOptions)
-                .then(response => response.json())
-                .then(response => {
-                    let message = JSON.stringify(response.message);
-                    console.log(message);
-                    setHello(message);
-                })
-                .catch(error => console.log('error', error));
-        }, []);
+**Test the GET API request (various methods to do so)**
+  - Go to http://localhost/api/hello in the browser
+  - Run `curl http://localhost/api/hello`
+  - Use the _Desktop_ version of Postman
+  - Call route from a component in React
+        ```jsx
+        // MyComponent.js
 
-        return (
-            <>
-                {hello} // display the response
-            </>
-        )
-    }
-    export default MyComponent
-    ```
+        import { useEffect, useState } from 'react'
+
+        function MyComponent() => {
+            const [hello, setHello] = useState("hello");
+
+            useEffect(() => {
+                // http request options 
+                var requestOptions = {
+                    method: 'GET',
+                    headers: {
+                        "Accept": "application/json"
+                    },
+                    redirect: 'follow'
+                };
+                
+                // call the API using fetch, a builtin http-request package
+                // when using a different package, we can just use that
+                // the point is that api calls must be in the useEffect() function
+                fetch("http://localhost/api/hello", requestOptions)
+                    .then(response => response.json())
+                    .then(response => {
+                        let message = JSON.stringify(response.message);
+                        console.log(message);
+                        setHello(message);
+                    })
+                    .catch(error => console.log('error', error));
+            }, []);
+
+            return (
+                <>
+                    {hello} // display the response
+                </>
+            )
+        }
+        export default MyComponent
+        ```
 
 ### Models, Controllers, and Routes together
 This simple API example will get user from the database and create user and insert it to the database. 
