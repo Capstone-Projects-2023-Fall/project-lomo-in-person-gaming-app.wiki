@@ -43,7 +43,7 @@ Any of these operating systems should work for development:
 2. node 18.18+ (should come installed with npm 8+) 
 3. git 2+
 4. yarn 1.22+
-5. (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS
+5. (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS (Jammy Jellyfish)
    1. [Install WSL2 with Ubuntu 22.04.2 LTS](https://www.youtube.com/watch?v=28Ei63qtquQ)
    2. [Setup Docker Desktop with WSL2](https://docs.docker.com/desktop/wsl/)
    3. If using Visual Studio Code, [setup WSL2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the "WSL extension" into the WSL's version of vscode.
@@ -59,6 +59,7 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
    ```bash
    npm install
    ```
+3. Copy the `.env.example` file and name it `.env` **! IMPORTANT !**
 
 ### 4. Setup backend
 1. Go to the `backend` folder
@@ -67,7 +68,7 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
    ```bash
    docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
    ```
-4. Copy the `.env.example` file and name it `.env` **!important**
+4. Copy the `.env.example` file and name it `.env` **! IMPORTANT !**
 5. Build the image and start the docker container (in detached mode)
    ```bash
    ./vendor/bin/sail up -d
