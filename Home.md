@@ -86,7 +86,6 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
    npm start
    ```
 3. Go to https://localhost:3000 to see the frontend server
-4. To see the backend UI, go to https://localhost
 
 ## Stop running the app
 1. Stop docker
