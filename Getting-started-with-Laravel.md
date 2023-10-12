@@ -67,7 +67,7 @@ This guide is meant to provide a general understand of how the backend works and
 
 We don't actually need to manually create any files in Laravel. We can use the `php artisan` commands to generate boilerplate files in Laravel.
 
-**Generate 3 files at once: Models, Migration, and Controllers**
+**Generate 3 files at once: Models, Migration, and Controllers:**
 ```bash
 php artisan -mrc make:model ModelName
 ```
@@ -80,7 +80,7 @@ Example files generated with ModelName = User:
 - Controller: UserController with CRUD functions and automatically connects the User model file
 - Migration: create_users_table
 
-**Generate FEATURE tests**
+**Generate FEATURE tests:**
 
 Feature test files will be generated in the `app/tests/Feature/` folder.
 
@@ -88,24 +88,24 @@ Feature test files will be generated in the `app/tests/Feature/` folder.
 php artisan make:test FeatureTestName
 ```
 
-**Run ALL tests in Laravel**
+**Run ALL tests in Laravel:**
 
 ```bash
 php artisan test
 ```
 
-**Generate models only**
+**Generate models only:**
 ```bash
 php artisan make:model ModelName
 ```
 
-**Generate controllers only**
+**Generate controllers only:**
 ```bash
 php artisan make:controller ControllerName --resource
 ```
 - `--resource`: generates skeletons of all the CRUD methods for you. without the option, it just generates the boilerplate file
 
-**Generate events and event listeners**
+**Generate events and event listeners:**
 
 For more info, read the [Laravel event and event listener docs](https://laravel.com/docs/10.x/events)
 
@@ -114,7 +114,7 @@ First, add listeners and events to the `app/Providers/EventServiceProvider` file
 This command will generate any events or listeners that are listed in your EventServiceProvider that do not already exist:
 
 ```bash
-php artisan event:generate
+php artisan event:generate EventName
 ```
 
 ### Calling API's
@@ -125,11 +125,7 @@ php artisan event:generate
 Route::<httpRequest>('/url', functionToHandleData())
 ```
 
-Courtesy of Professor Applebaum. This simple API creates a hello world route and displays it on the frontend. The route is public and doesn't use any middleware.
-
-**Define a public route in the backend**
-
-I've already created the `/api/hello` GET route, so you can test it if you want to.
+Courtesy of Professor Applebaum. This simple API creates a hello world route that can be called from the frontend. I've already created the `/api/hello` GET route, so you can test it if you want to. The route is public and is not authenticated. 
 
 ```php
 // api.php
@@ -143,46 +139,47 @@ Route::get('/hello', function (){
   - Go to http://localhost/api/hello in the browser
   - Run `curl http://localhost/api/hello`
   - Use the _Desktop_ version of Postman
-  - Call route from a component in React
-    ```jsx
-    // MyComponent.js
 
-    import { useEffect, useState } from 'react'
+**Call route from a component in React**
+```jsx
+// MyComponent.js
 
-    function MyComponent() => {
-        const [hello, setHello] = useState("hello");
+import { useEffect, useState } from 'react'
 
-        useEffect(() => {
-            // http request options 
-            var requestOptions = {
-                method: 'GET',
-                headers: {
-                    "Accept": "application/json"
-                },
-                redirect: 'follow'
-            };
-            
-            // call the API using fetch, a builtin http-request package
-            // when using a different package, we can just use that
-            // the point is that api calls must be in the useEffect() function
-            fetch("http://localhost/api/hello", requestOptions)
-                .then(response => response.json())
-                .then(response => {
-                    let message = JSON.stringify(response.message);
-                    console.log(message);
-                    setHello(message);
-                })
-                .catch(error => console.log('error', error));
-        }, []);
+function MyComponent() => {
+    const [hello, setHello] = useState("hello");
 
-        return (
-            <>
-                {hello} // display the response
-            </>
-        )
-    }
-    export default MyComponent
-    ```
+    useEffect(() => {
+        // http request options 
+        var requestOptions = {
+            method: 'GET',
+            headers: {
+                "Accept": "application/json"
+            },
+            redirect: 'follow'
+        };
+        
+        // call the API using fetch, a builtin http-request package
+        // when using a different package, we can just use that
+        // the point is that api calls must be in the useEffect() function
+        fetch("http://localhost/api/hello", requestOptions)
+            .then(response => response.json())
+            .then(response => {
+                let message = JSON.stringify(response.message);
+                console.log(message);
+                setHello(message);
+            })
+            .catch(error => console.log('error', error));
+    }, []);
+
+    return (
+        <>
+            {hello} // display the response
+        </>
+    )
+}
+export default MyComponent
+```
 
 ### Models, Controllers, and Routes together
 This simple API example will get user from the database and create user and insert it to the database. 
