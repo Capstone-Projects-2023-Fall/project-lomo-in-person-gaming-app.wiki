@@ -136,7 +136,7 @@ php artisan cache:clear
 php artisan config:clear
 ```
 
-## Issues and feature requests
+# Issues and feature requests
 To report any issues and/or bugs, please open an issue and include the following information so we can better understand and solve the problem:
 
 - State what the issue is
