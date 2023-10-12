@@ -54,7 +54,7 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
 ```
 
 ### 3. Setup frontend
-1. Go to the `frontend` folder
+1. Go to the `frontend/` folder
 2. Install node dependencies:
    ```bash
    npm install
@@ -62,7 +62,7 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
 3. Copy the `.env.example` file and name it `.env` **! IMPORTANT !**
 
 ### 4. Setup backend
-1. Go to the `backend` folder
+1. Go to the `backend/` folder
 2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
 3. Install composer dependencies (composer is a package manager for php)
    ```bash
@@ -90,7 +90,7 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
    ```
 
 ### 5. Setup docusaurus
-1. Go to `documentation` folder
+1. Go to `documentation/` folder
 2. Install node dependencies:
    ```bash
    yarn install
