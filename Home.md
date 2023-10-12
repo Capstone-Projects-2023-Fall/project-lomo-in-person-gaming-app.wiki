@@ -32,33 +32,32 @@ Any of these operating systems should work for development:
 
 ### 1. Install required programs
 1. Docker Desktop 4+
-2. node 18.18+ and npm 8+
+2. node 18.18+ (should come with npm 8+) 
 3. git 2+
 4. yarn 1.22+
 5. (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS
    1. [Install WSL2 with Ubuntu 22.04.2 LTS](https://www.youtube.com/watch?v=28Ei63qtquQ)
    2. [Setup Docker Desktop with WSL2](https://docs.docker.com/desktop/wsl/)
    3. If using Visual Studio Code, [setup WSL2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the "WSL extension" into the WSL's version of vscode.
+
 ### 2. Git clone the repo
 
 ### 3. Setup frontend
-1. Go to the frontend folder: `cd frontend`
+1. Go to the `frontend` folder
 2. Install node dependencies: `npm install`
 
 ### 4. Setup backend
-1. Go to the backend folder: `cd backend`
+1. Go to the `backend` folder
 2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
-3. Start up the terminal you want to work with, either in vscode or the terminal app.
-   1. (For Windows only) Run `wsl` to start WSL in the terminal you want to work with
-4. Install composer dependencies (composer is a package manager for php)
+3. Install composer dependencies (composer is a package manager for php)
    ```bash
    docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
    ```
-5. Copy the `.env.example` file and name it `.env` **!important**
-6. Run `./vendor/bin/sail up -d` to build the image and start the container
+4. Copy the `.env.example` file and name it `.env` **!important**
+5. Run `./vendor/bin/sail up -d` to build the image and start the container
    1. `-d` = run in detached mode so that it frees up your terminal for continual use
-7. Go to http://localhost in your browser to view the backend UI
-8. Done!
+6. Go to http://localhost in your browser to view the backend UI
+7. Done!
     1.  To stop the container: from your terminal, run `./vendor/bin/sail down`
 
 #### (Optional) Setup sail alias
