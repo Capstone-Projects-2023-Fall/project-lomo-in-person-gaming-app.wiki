@@ -34,9 +34,11 @@ For documentation, **make sure you're in the `documentation/` folder**.
    2. [Setup Docker Desktop with WSL 2](https://docs.docker.com/desktop/wsl/)
    3. If using Visual Studio Code, [setup WSL 2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the WSL extension into the remote WSL's version of vscode.
 ### 2. Git clone the repo
+
 ### 3. Setup frontend
 1. Go to the frontend folder: `cd frontend`
 2. Install node dependencies: `npm install`
+
 ### 4. Setup backend
 1. Go to the backend folder: `cd backend`
 2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
@@ -54,6 +56,8 @@ For documentation, **make sure you're in the `documentation/` folder**.
     1.  To stop the container: from your terminal, run `./vendor/bin/sail down`
 
 #### Troubleshooting for Windows
+If you **CANNOT RUN THE DOCKER COMMAND TO INSTALL COMPOSER DEPENDENCIES**, you must git clone the project in the WSL's VM and use the files and folders instead of crossing over to the Windows files and folders. Unfortunately, this is the only solution unless someone figures out another one.
+
 If you get a **PERMISSIONS** type error for `/var/www/html/storage`, you need to change the permissions and owner of the `storage/` folder.
 
 In the container's terminal (Docker Desktop Dashboard > "Containers" tab > laravel.test > "exec" tab), run these commands in order:
@@ -93,19 +97,17 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
 2. Install node dependencies: run `yarn install`
 
 ## Run app
-1. Start the backend server
+1. **Start the backend server**
    1. Go to the `backend/` folder: `cd backend`
    2. Open the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
    3. Start the docker container:
       1. Using sail, run `./vendor/bin/sail up -d`
       2. Using docker commands, run `docker compose up -d`
-2. Start frontend server
+2. **Start frontend server**
    1. Go to the `frontend/` folder: `cd frontend`
    2. Run `npm start` to start the development server
-3. Go to http://localhost:3000 to see the frontend server
-4. To see the backend UI:
-   1.  For Windows: http://localhost:80
-   2.  For Mac: http://localhost
+3. Go to https://localhost:3000 to see the frontend server
+4. To see the backend UI, go to https://localhost
 
 ## Stop running the app
 1. Stop docker
