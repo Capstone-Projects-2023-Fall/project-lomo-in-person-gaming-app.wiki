@@ -59,7 +59,7 @@ This guide is meant to provide a general understand of how the backend works and
 
 ## Code
 
-### Generate files with `php artisan make` command
+### Generate files and run tests
 
 We don't actually need to manually create any files in Laravel. We can use the `php artisan` commands to generate boilerplate files in Laravel.
 
@@ -82,6 +82,12 @@ Feature test files will be generated in the `app/tests/Feature/` folder.
 
 ```bash
 php artisan make:test FeatureTestName
+```
+
+**Run ALL tests in Laravel**
+
+```bash
+php artisan test
 ```
 
 **Generate models only**
@@ -220,6 +226,13 @@ class UserController extends Controller
     * Store a newly created User in storage.
     */
     public function store(Request $request) {
+        // validates that the JSON data actually has all the required fields
+        // for more validation rules, check the Laravel Validation docs
+        $request->validate([
+            'email' => 'required',
+            'password' => 'required'
+        ]);
+
         // creates an object instance of the User model and insert the JSON data into the object
         $user = new User()
         $user->name = $request->name;
@@ -237,6 +250,11 @@ class UserController extends Controller
 ```
 
 **Add the User fields to the Model file**
+
+Models have a specific naming convention to allow automagic connection to the database, otherwise we'll have to explicitly specify which table to use. Model names are singular; database table names are plural. 
+
+For example, if the model name is "User", then it will automagically connect to the "users" table in the database.
+
 ```php
 // User.php
 
@@ -284,9 +302,9 @@ Route::resource('beacons', BeaconController::class, [
 ```
 
 ### Testing
-Please refer to the [Laravel testing docs]() on how to test. This test is specifically under the "[HTTP request]()" section of the Laravel Testing docs.
+Please refer to the [Laravel testing docs](https://laravel.com/docs/10.x/testing) on how to test. This test is specifically under the "[HTTP tests section of the Laravel testing docs](https://laravel.com/docs/10.x/http-tests)".
 
-Feature tests will be testing the [Use Cases]() listed in the LOMO docusaurus, and they will also be listed in the LOMO miro board.
+Feature tests will be testing the [Use Cases](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/docs/requirements/use-case-descriptions) listed in the LOMO docusaurus, and they will also be listed in the LOMO miro board.
 
 **To run tests:**
 ```bash
@@ -314,7 +332,11 @@ class CreateBeaconTest extends TestCase
      */
     public function test_post_request_returns_successful_response(): void
     {
-        $response = $this->post('/api/beacons', [
+        // sending dummy JSON data to the /api/beacons route
+        // when sending a POST request, we should let the backend know to return json data back.
+        $response = $this->withHeaders([
+            'Accept' => 'application/json'
+        ])->post('/api/beacons', [
             'host_id' => '0',
             'title' => 'Smash brothers',
         ]);
@@ -326,8 +348,9 @@ class CreateBeaconTest extends TestCase
      * Tests that validation checks FAIL on the POST request for beacons.
      * Should return a 422 status code for unprocessable entity.
      */
-    public function test_validation_failed_on_post_request_returns_error_response(): void
+    public function test_validation_should_fail_on_post_request_returns_error_response(): void
     {
+        // when sending a POST request, we should let the backend know to return json data back.
         $response = $this->withHeaders([
             'Accept' => 'application/json'
         ])->post('/api/beacons', ['host_id' => '', 'title' => '',]);
@@ -336,3 +359,36 @@ class CreateBeaconTest extends TestCase
     }
 }
 ```
+
+## HTTP status codes
+
+Here's a list of relevant HTTP status codes that we might use:
+
+**2xx Success**
+
+- 200 OK: The request was successful.
+- 201 Created: The request has been fulfilled, and a new resource has been created.
+- 204 No Content: The request was successful, but there is no response body (often used for DELETE requests).
+
+
+**3xx Redirection:**
+
+- 301 Moved Permanently: The requested resource has been permanently moved to a different URL.
+- 302 Found (or 307 Temporary Redirect): The requested resource is temporarily available at a different URL.
+- 304 Not Modified: The client's cached copy is up-to-date, so there's no need to transfer a new one.
+
+**4xx Client Errors:**
+
+- 400 Bad Request: The server could not understand the request (often due to malformed syntax).
+- 401 Unauthorized: Authentication is required and has failed or has not yet been provided.
+- 403 Forbidden: The server understands the request but refuses to fulfill it.
+- 404 Not Found: The requested resource could not be found on the server.
+- 422 Unprocessable Entity: The request was well-formed but semantically incorrect (often used for validation errors).
+- 429 Too Many Requests: The user has sent too many requests in a given amount of time.
+
+**5xx Server Errors:**
+
+- 500 Internal Server Error: A generic error message indicating that something went wrong on the server.
+- 502 Bad Gateway: The server, while acting as a gateway or proxy, received an invalid response from the upstream server it accessed.
+- 503 Service Unavailable: The server is currently unable to handle the request due to temporary overloading or maintenance.
+- 504 Gateway Timeout: The server, while acting as a gateway or proxy, did not receive a timely response from the upstream server.
