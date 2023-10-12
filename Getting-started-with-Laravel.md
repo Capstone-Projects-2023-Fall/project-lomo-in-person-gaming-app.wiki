@@ -28,9 +28,9 @@ This guide is meant to provide a general understand of how the backend works and
 
 ## Files and folders
 - `routes/api.php`: creates routes to receive data from the backend
-    - Routes created in this file will build on top of the `/api/` route. Example:
+    - Routes created in this file will build on top of the `/api/` route. Example: http:/localhost/api/hello
         ```php
-        // full route: http://example.com/api/hello
+        // full route: http://localhost/api/hello
         Route::get('/hello', function (){
             return 'Hello, World from Laravel!';
         });
@@ -53,6 +53,7 @@ This guide is meant to provide a general understand of how the backend works and
 - [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting)
   - [Laravel Event and Event Listener docs](https://laravel.com/docs/10.x/events)
 - [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
+- [Laravel Testing docs](https://laravel.com/docs/10.x/testing)
 
 ## Code
 
@@ -117,7 +118,7 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
         return response()->json(['message': 'Hello world from Laravel!']);
     });
     ```
-2. **Test the API (various methods to do so)**
+2. **Test the GET API request (various methods to do so)**
     - Go to http://localhost/api/hello in the browser
     - Run `curl http://localhost/api/hello`
     - Use the _Desktop_ version of Postman
@@ -163,79 +164,6 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
     ```
 
 ### Models, Controllers, and Routes together
-This simple API example will get a 'hello world' string and create a new string into the database.
-
-**Disclaimers:**
-- this is a PUBLIC route and is not authenticated.
-- the `save()` method won't work until the database is configured to accept data from Laravel.
-- individual routes were created in the example, but we're going to be using mass created routes using `Route::resource()`.
-
-1. **Generate all the Model, Controller, and migration files needed and have them all connected together**
-   1. Using the sail command: run `sail artisan -mrc make:model Hello`
-   2. Using the docker command: run `docker exec -it backend-laravel.test-1 php artisan -mrc make:model Hello`
-   3. Using the container's terminal: run `php artisan -mrc make:model Hello`
-2. **Create a GET and POST API route:**
-    ```php
-    // routes/api.php
-    use App\Http\Controllers\HelloController;
-
-    Route::get('/hello', [HelloController::class, 'show']);
-    Route::post('/hello', [HelloController::class, 'store']);
-    ```
-3. **Handle the data in the Controller file:**
-    ```php
-    // HelloController.php
-    
-    use App\Models\Hello;
-
-    class HelloController extends Controller
-    {
-        /**
-        * Display the specified Hello.
-        */
-        public function show() {
-            $data = ['message' => 'hello world'];
-
-            // returns the 'hello world' string as a JSON, and a 200 status code
-            return response()->json([$data, 200); 
-        }
-
-        /**
-        * Store a newly created Hello in storage.
-        */
-        public function store(Request $request) {
-            // creates an object instance of the Hello model and insert the JSON data into the object
-            $hello = new Hello()
-            $hello->message = $request->message;
-
-            // builtin Laravel function to save into the database
-            // this part of the code doesn't work yet
-            $hello->save(); 
-
-            // returns the message that was just created and a 201 status code
-            return response()->json(['data' => $hello], 201); 
-        }
-    }
-    ```
-4. **Add the Hello fields to the Model file**
-    ```php
-    // Hello.php
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'message'
-    ];
-    ```
-5. **Test the API**
-    - Use the _Desktop_ version of Postman to test POST and GET requests
-
-
-
-### GET and POST data to database
 This simple API example will get user from the database and create user and insert it to the database. 
 
 **Disclaimers:**
@@ -243,6 +171,11 @@ This simple API example will get user from the database and create user and inse
 - the `save()` and `find()` methods won't work until the database is configured to accept data from Laravel.
 - individual routes were created in the example, but we're going to be using mass created routes using `Route::resource()`.
 
+
+**Generate all MVC files and connect them together:**
+```bash
+php artisan -mrc make:model User
+```
 
 **Create a GET and POST API route for the user:**
 ```php
@@ -310,7 +243,8 @@ protected $fillable = [
 ```
 
 **Test the API**
-  - Use the _Desktop_ version of Postman to test POST and GET requests
+  - Use the _Desktop_ version of Postman or `curl` to test POST and GET requests
+  - Localhost url: http://localhost/api/users
 
 
 ### Route resource (mass create routes)
