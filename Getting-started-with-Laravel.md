@@ -144,45 +144,45 @@ Route::get('/hello', function (){
   - Run `curl http://localhost/api/hello`
   - Use the _Desktop_ version of Postman
   - Call route from a component in React
-        ```jsx
-        // MyComponent.js
+    ```jsx
+    // MyComponent.js
 
-        import { useEffect, useState } from 'react'
+    import { useEffect, useState } from 'react'
 
-        function MyComponent() => {
-            const [hello, setHello] = useState("hello");
+    function MyComponent() => {
+        const [hello, setHello] = useState("hello");
 
-            useEffect(() => {
-                // http request options 
-                var requestOptions = {
-                    method: 'GET',
-                    headers: {
-                        "Accept": "application/json"
-                    },
-                    redirect: 'follow'
-                };
-                
-                // call the API using fetch, a builtin http-request package
-                // when using a different package, we can just use that
-                // the point is that api calls must be in the useEffect() function
-                fetch("http://localhost/api/hello", requestOptions)
-                    .then(response => response.json())
-                    .then(response => {
-                        let message = JSON.stringify(response.message);
-                        console.log(message);
-                        setHello(message);
-                    })
-                    .catch(error => console.log('error', error));
-            }, []);
+        useEffect(() => {
+            // http request options 
+            var requestOptions = {
+                method: 'GET',
+                headers: {
+                    "Accept": "application/json"
+                },
+                redirect: 'follow'
+            };
+            
+            // call the API using fetch, a builtin http-request package
+            // when using a different package, we can just use that
+            // the point is that api calls must be in the useEffect() function
+            fetch("http://localhost/api/hello", requestOptions)
+                .then(response => response.json())
+                .then(response => {
+                    let message = JSON.stringify(response.message);
+                    console.log(message);
+                    setHello(message);
+                })
+                .catch(error => console.log('error', error));
+        }, []);
 
-            return (
-                <>
-                    {hello} // display the response
-                </>
-            )
-        }
-        export default MyComponent
-        ```
+        return (
+            <>
+                {hello} // display the response
+            </>
+        )
+    }
+    export default MyComponent
+    ```
 
 ### Models, Controllers, and Routes together
 This simple API example will get user from the database and create user and insert it to the database. 
