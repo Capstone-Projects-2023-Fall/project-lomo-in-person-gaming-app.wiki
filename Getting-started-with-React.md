@@ -198,33 +198,41 @@ export default Counter;
 
 - **Performing Side Effects:** Besides updating the UI, useEffect is commonly used for performing side effects like **making API requests**, setting up subscriptions, or manipulating the DOM. For example, you can use it to fetch data from an API and update the component's state with the received data.
     ```jsx
-    const [data, setData] = useState("");
+    // MyComponent.js
 
-    useEffect(() => {
-        // This code runs when the component mounts and does not depend on any state or props changes
+    import { useEffect, useState } from 'react'
 
-        // http request options 
-        var requestOptions = {
-            method: 'GET',
-            headers: {
-                "Accept": "text"
-            },
-            redirect: 'follow'
-        };
+    function MyComponent() => {
+        const [hello, setHello] = useState("hello");
+
+        useEffect(() => {
+            // http request options 
+            var requestOptions = {
+                method: 'GET',
+                headers: {
+                    "Accept": "application/json" // MUST SEND WITH THIS
+                },
+                redirect: 'follow'
+            };
             
-        // call the API using fetch, a builtin http-request package
-        // but if we use a different package, we can just use that
-        // the point is that api calls must be in the useEffect() function
-        fetch('https://api.example.com/data')
-            .then((response) => response.json())
-            .then((result) => {
-                let data = JSON.stringify(result);
-                setData(data);
-            })
-            .catch((error) => console.error('Error:', error));
-    }, []); // Empty dependency array means this effect runs once on page load
+            // call the API using fetch, a builtin http-request package
+            // when using a different package, we can just use that
+            // the point is that api calls must be in the useEffect() function
+            fetch("http://localhost/api/hello", requestOptions)
+                .then(response => response.json())
+                .then(response => {
+                    let message = JSON.stringify(response.message);
+                    console.log(message);
+                    setHello(message);
+                })
+                .catch(error => console.log('error', error));
+        }, []);
 
-    return(
-        <div>{data}</div>
-    );
+        return (
+            <>
+                {hello} // display the response
+            </>
+        )
+    }
+    export default MyComponent
     ```

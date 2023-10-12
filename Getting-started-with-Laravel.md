@@ -154,7 +154,7 @@ function MyComponent() => {
         var requestOptions = {
             method: 'GET',
             headers: {
-                "Accept": "application/json"
+                "Accept": "application/json" // MUST SEND WITH THIS
             },
             redirect: 'follow'
         };
