@@ -96,9 +96,9 @@ export PROJECT_NAME=project-lomo-in-person-gaming-app && yarn start
 ```
 
 ## Troubleshooting for Windows
-If you **CANNOT RUN THE DOCKER COMMAND TO INSTALL COMPOSER DEPENDENCIES**, you must git clone the project in the WSL's VM and use the files and folders instead of crossing over to the Windows files and folders. Unfortunately, this is the only solution unless someone figures out another one.
+If you **CANNOT RUN THE DOCKER COMMAND TO INSTALL COMPOSER DEPENDENCIES**, you must git clone the project in the WSL's VM and use the files and folders instead of crossing over to the Windows files and folders. Unfortunately, this is the only solution right now unless someone figures out another one.
 
-If you get a **PERMISSIONS** type error for `/var/www/html/storage`, you need to change the permissions and owner of the `storage/` folder. In the container's terminal (Docker Desktop Dashboard > "Containers" tab > laravel.test > "exec" tab), run these commands in order:
+If you get a **PERMISSIONS type error for `/var/www/html/storage`**, you need to change the permissions and owner of the `storage/` folder. In the container's terminal (Docker Desktop Dashboard > "Containers" tab > laravel.test > "exec" tab), run these commands in order:
 
 ```bash
 # enter the bash command line
