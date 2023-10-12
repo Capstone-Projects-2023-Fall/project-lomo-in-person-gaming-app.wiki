@@ -1,5 +1,16 @@
 This guide is meant to provide a general understand of how the Laravel backend works and start coding as quickly as possible.
 
+To learn more about Laravel, consult the Laravel docs.
+
+- [Laravel Routing doc](https://laravel.com/docs/10.x/routing)
+- [Laravel Controller doc](https://laravel.com/docs/10.x/controllers)
+- [Laravel Model doc](https://laravel.com/docs/10.x/eloquent)
+  - [MongoDB documentation for Laravel Models](https://github.com/mongodb/laravel-mongodb)
+- [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting)
+  - [Laravel Event and Event Listener docs](https://laravel.com/docs/10.x/events)
+- [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
+- [Laravel Testing docs](https://laravel.com/docs/10.x/testing)
+
 **For executing commands in the Docker container, check out the Execute commands in container guide.**
 
 **For MongoDB data type conversion to PHP, check out the MongoDB datatype conversions guide.**
@@ -43,14 +54,7 @@ This guide is meant to provide a general understand of how the Laravel backend w
 
 
 ## Resource links
-- [Laravel Routing doc](https://laravel.com/docs/10.x/routing)
-- [Laravel Controller doc](https://laravel.com/docs/10.x/controllers)
-- [Laravel Model doc](https://laravel.com/docs/10.x/eloquent)
-  - [MongoDB documentation for Laravel Models](https://github.com/mongodb/laravel-mongodb)
-- [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting)
-  - [Laravel Event and Event Listener docs](https://laravel.com/docs/10.x/events)
-- [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
-- [Laravel Testing docs](https://laravel.com/docs/10.x/testing)
+
 
 ## Generate files and Run tests
 
