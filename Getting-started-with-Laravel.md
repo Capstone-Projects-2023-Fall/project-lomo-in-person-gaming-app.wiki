@@ -11,8 +11,7 @@ This guide is meant to provide a general understand of how the backend works and
 - uses Laravel as the API backend
 - uses WebSockets to push real-time changes
   - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
-- uses Middleware to create private API routes
-  - needs to choose between Laravel Sanctum (basic authetication for SPA's) or Laravel Passport (uses OAuth2, industry grade authentication, built to have the API be used by 3rd parties)
+- uses the Laravel Sanctum middleware to create private API routes
 
 ## Concepts
 - Laravel is an MVC framework, so it follows and uses the MVC pattern
@@ -53,24 +52,25 @@ This guide is meant to provide a general understand of how the backend works and
   - [MongoDB documentation for Laravel Models](https://github.com/mongodb/laravel-mongodb)
 - [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting)
   - [Laravel Event and Event Listener docs](https://laravel.com/docs/10.x/events)
-- [Laravel Sanctum docs](https://laravel.com/docs/10.x/sanctum)
+- [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
 
 ## Code
 
 ### Generate files with `php artisan make` command
 
-We can use the `php artisan` commands to generate boilerplate files in Laravel.
+We don't actually need to manually create any files in Laravel. We can use the `php artisan` commands to generate boilerplate files in Laravel.
 
 **Generate 3 files at once: Models, Migration, and Controllers**
 ```bash
-php artisan make:model ModelName -mc
+php artisan -mrc make:model ModelName
 ```
 - `-m` = make migration using model name
-- `-c` = make controller using model name
+- `-c` = make controller using model name and connect it to the model class
+- `-r` = add CRUD methods to the controller class
 
 Example files generated with ModelName = User:
 - Model: User
-- Controller: UserController
+- Controller: UserController with CRUD functions and automatically connects the User model file
 - Migration: create_users_table
 
 **Generate models only**
@@ -109,7 +109,7 @@ Route::<httpRequest>('/url', functionToHandleData())
 
 Courtesy of Professor Applebaum. This simple API creates a hello world route and displays it on the frontend. The route is public and doesn't use any middleware.
 
-1. Define a public route in the backend
+1. **Define a public route in the backend**
     ```php
     // api.php
 
@@ -117,11 +117,11 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
         return response()->json(['message': 'Hello world from Laravel!']);
     });
     ```
-2. Test the API (various methods to do so)
+2. **Test the API (various methods to do so)**
     - Go to http://localhost/api/hello in the browser
     - Run `curl http://localhost/api/hello`
     - Use the _Desktop_ version of Postman
-3. Call the route from a component in React
+3. **Call the route from a component in React**
     ```jsx
     // MyComponent.js
 
@@ -162,7 +162,158 @@ Courtesy of Professor Applebaum. This simple API creates a hello world route and
     export default MyComponent
     ```
 
-### Route resource
+### Models, Controllers, and Routes together
+This simple API example will get a 'hello world' string and create a new string into the database.
+
+**Disclaimers:**
+- this is a PUBLIC route and is not authenticated.
+- the `save()` method won't work until the database is configured to accept data from Laravel.
+- individual routes were created in the example, but we're going to be using mass created routes using `Route::resource()`.
+
+1. **Generate all the Model, Controller, and migration files needed and have them all connected together**
+   1. Using the sail command: run `sail artisan -mrc make:model Hello`
+   2. Using the docker command: run `docker exec -it backend-laravel.test-1 php artisan -mrc make:model Hello`
+   3. Using the container's terminal: run `php artisan -mrc make:model Hello`
+2. **Create a GET and POST API route:**
+    ```php
+    // routes/api.php
+    use App\Http\Controllers\HelloController;
+
+    Route::get('/hello', [HelloController::class, 'show']);
+    Route::post('/hello', [HelloController::class, 'store']);
+    ```
+3. **Handle the data in the Controller file:**
+    ```php
+    // HelloController.php
+    
+    use App\Models\Hello;
+
+    class HelloController extends Controller
+    {
+        /**
+        * Display the specified Hello.
+        */
+        public function show() {
+            $data = ['message' => 'hello world'];
+
+            // returns the 'hello world' string as a JSON, and a 200 status code
+            return response()->json([$data, 200); 
+        }
+
+        /**
+        * Store a newly created Hello in storage.
+        */
+        public function store(Request $request) {
+            // creates an object instance of the Hello model and insert the JSON data into the object
+            $hello = new Hello()
+            $hello->message = $request->message;
+
+            // builtin Laravel function to save into the database
+            // this part of the code doesn't work yet
+            $hello->save(); 
+
+            // returns the message that was just created and a 201 status code
+            return response()->json(['data' => $hello], 201); 
+        }
+    }
+    ```
+4. **Add the Hello fields to the Model file**
+    ```php
+    // Hello.php
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'message'
+    ];
+    ```
+5. **Test the API**
+    - Use the _Desktop_ version of Postman to test POST and GET requests
+
+
+
+### GET and POST data to database
+This simple API example will get user from the database and create user and insert it to the database. 
+
+**Disclaimers:**
+- this is a PUBLIC route and is not authenticated.
+- the `save()` and `find()` methods won't work until the database is configured to accept data from Laravel.
+- individual routes were created in the example, but we're going to be using mass created routes using `Route::resource()`.
+
+
+**Create a GET and POST API route for the user:**
+```php
+// routes/api.php
+use App\Http\Controllers\UserController;
+
+Route::get('/users/{id}', [UserController::class, 'show']);
+Route::post('/users', [UserController::class, 'store']);
+```
+
+**Handle the data in the Controller file:**
+```php
+// UserController.php
+
+use App\Models\User;
+
+class UserController extends Controller
+{
+    /**
+    * Display the specified User.
+    */
+    public function show($id) {
+        // uses the builtin Laravel 'find()' function to find and get the user data from the database
+        // this part of the code doesn't work yet
+        $user = User::find($id); 
+
+        // returns the data, and a 200 status code
+        return response()->json(['data' => $user], 200); 
+    }
+
+    /**
+    * Store a newly created User in storage.
+    */
+    public function store(Request $request) {
+        // creates an object instance of the User model and insert the JSON data into the object
+        $user = new User()
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->password = $request->password;
+
+        // builtin Laravel function to save into the database
+        // this part of the code doesn't work yet
+        $user->save(); 
+
+        // returns the user that was just created and a 201 status code
+        return response()->json(['data' => $user], 201); 
+    }
+}
+```
+
+**Add the User fields to the Model file**
+```php
+// User.php
+
+/**
+    * The attributes that are mass assignable.
+    *
+    * @var array<int, string>
+    */
+protected $fillable = [
+    'name',
+    'email',
+    'password',
+];
+```
+
+**Test the API**
+  - Use the _Desktop_ version of Postman to test POST and GET requests
+
+
+### Route resource (mass create routes)
 
 The `Route::resource()` method automatically defines all the CRUD routes and methods in the Controller class and maps each of the routes to its corresponding 'resource' methods.
 
@@ -187,44 +338,3 @@ Route::resource('beacons', BeaconController::class, [
     'except': ['edit', 'create']
 ]);
 ```
-
-### Controllers
-        
-This simple API route displays hello world, but calls the method from a controller. The route is public and doesn't use any middleware.
-
-1. Generate a boilerplate Controller file with the `php artisan` command **in the docker container**
-   1. Using the sail command: run `sail artisan make:controller HelloController`
-   2. Using the docker command: run `docker exec -it backend-laravel.test-1 php artisan make:controller HelloController`
-   3. Using container's terminal: run `php artisan make:controller HelloController`
-2. Inside the `app/Http/Controllers/HelloController.php` file, create a method to display "Hello, World" to the frontend
-    ```php
-    // HelloController.php
-    
-    <?php
-
-    namespace App\Http\Controllers;
-
-    use Illuminate\Http\Request;
-
-    class HelloController extends Controller
-    {
-        // display hello world as a json object
-        public function show() {
-            $data = [
-                'message' => 'Hello, World from HelloController class'
-            ];
-            return response()->json($data);
-        }
-    }
-    ```
-3. Define API routes for hello and map them to the methods in the `HelloController`
-    ```php
-    // api.php
-    use App\Http\Controllers\HelloController;
-
-    Route::get('/hello', [HelloController::class, 'show']);
-    ```
-4. Test the API (various methods to do so)
-    - Go to http://localhost/api/hello in the browser
-    - Run `curl http://localhost/api/hello`
-    - Use the _Desktop_ version of Postman
