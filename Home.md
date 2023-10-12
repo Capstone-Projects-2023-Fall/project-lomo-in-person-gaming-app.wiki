@@ -32,7 +32,7 @@ Any of these operating systems should work for development:
 
 ### 1. Install required programs
 1. Docker Desktop 4+
-2. node 18.18+ (should come with npm 8+) 
+2. node 18.18+ (should come installed with npm 8+) 
 3. git 2+
 4. yarn 1.22+
 5. (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS
@@ -41,6 +41,9 @@ Any of these operating systems should work for development:
    3. If using Visual Studio Code, [setup WSL2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the "WSL extension" into the WSL's version of vscode.
 
 ### 2. Git clone the repo
+```bash
+git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-gaming-app.git
+```
 
 ### 3. Setup frontend
 1. Go to the `frontend` folder
