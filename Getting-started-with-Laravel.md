@@ -87,12 +87,6 @@ Feature test files will be generated in the `app/tests/Feature/` folder.
 sail artisan make:test FeatureTestName
 ```
 
-**Run ALL tests in Laravel:**
-
-```bash
-sail artisan test
-```
-
 **Generate models only:**
 ```bash
 sail artisan make:model ModelName
@@ -319,7 +313,7 @@ sail artisan test
 
 **To create tests:**
 
-Find the feature test to see if it's already created under `app/tests/Feature`. Otherwise, generate a new test using `sail artisan make:test FeatureTestName`.
+First, check the `Feature` to see if it's already created under `app/tests/Feature`. If a feature test doesn't exist, then generate a new test using `sail artisan make:test FeatureTestName`.
 
 ```php
 // CreateBeaconTest.php
