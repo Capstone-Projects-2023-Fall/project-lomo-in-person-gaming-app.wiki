@@ -1,5 +1,3 @@
-Read as much as or as little as you want. 
-
 This guide is meant to provide a general understand of how React works and start coding as quickly as possible.
 
 To learn more about React, consult the React docs.
