@@ -7,11 +7,12 @@ This guide is meant to provide a general understand of how the backend works and
 **For MongoDb data type conversion to PHP, check out the MongoDB database guide.**
 
 ## The gist of backend
-- purpose of backend is move data between the frontend and database
-- uses Laravel as the API backend
-- uses WebSockets to push real-time changes
+- Purpose of backend is move data between the frontend and database
+  - It does that by creating a url route in the `routes/api.php` file. Each route is mapped to a function inside the Controller files to handle that data. Each Controller file explicitly uses its associated Model file to send data to the database. For each Model file, Laravel will use their associated migration files to send data to the database behind the scenes.
+- Uses Laravel as the API backend
+- Uses WebSockets to push real-time changes
   - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
-- uses the Laravel Sanctum middleware to create private API routes
+- Uses the Laravel Sanctum middleware to create private API routes
 
 ## Concepts
 - Laravel is an MVC framework, so it follows and uses the MVC pattern
@@ -191,7 +192,7 @@ This simple API example will get user from the database and create user and inse
 php artisan -mrc make:model User
 ```
 
-**Create a GET and POST API route for the user:**
+**Create the HTTP requests for the /users route and map them to the functions in the UserController:**
 ```php
 // routes/api.php
 use App\Http\Controllers\UserController;
@@ -200,11 +201,11 @@ Route::get('/users/{id}', [UserController::class, 'show']);
 Route::post('/users', [UserController::class, 'store']);
 ```
 
-**Handle the data in the Controller file:**
+**Handle the data received from the HTTP request in the Controller file:**
 ```php
 // UserController.php
 
-use App\Models\User;
+use App\Models\User; // uses the User model file 
 
 class UserController extends Controller
 {
