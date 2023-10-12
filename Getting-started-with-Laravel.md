@@ -10,8 +10,7 @@ This guide is meant to provide a general understand of how the backend works and
 - Purpose of backend is move data between the frontend and database
   - It does that by creating a url route in the `routes/api.php` file. Each route is mapped to a function inside the Controller files to handle that data. Each Controller file explicitly uses its associated Model file to send data to the database. For each Model file, Laravel will use their associated migration files to send data to the database behind the scenes.
 - Uses Laravel as the API backend
-- Uses WebSockets to push real-time changes
-  - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
+- Uses Laravel WebSockets to push real-time changes
 - Uses the Laravel Sanctum middleware to create private API routes
 
 ## Concepts

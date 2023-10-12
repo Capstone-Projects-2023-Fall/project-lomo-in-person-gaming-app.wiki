@@ -32,28 +32,31 @@ For backend development, **make sure you're in the `backend/` folder**.
 
 For documentation, **make sure you're in the `documentation/` folder**.
 
-### System requirments
-Any of these operating systems should work for development:
-- Windows 10 and above
+### System requirments and prerequisites
+**Any of these operating systems should work for development:**
+- Windows 10 and above, or any Windows version that can run WSL2
 - Ubuntu 22.04.3 LTS (Jammy Jellyfish) and above
 - MacOS 10.15.7 Catalina and above
+- Other OS's that can run Docker Desktop 4+
 
-### 1. Install required programs
-1. Docker Desktop 4+
-2. node 18.18+ (should come installed with npm 8+) 
-3. git 2+
-4. yarn 1.22+
-5. (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS (Jammy Jellyfish)
+**Your system MUST have these installed:**
+- Docker Desktop 4+
+- node 18.18+ (should come installed with npm 8+)
+- npm 8+
+- yarn 1.22+
+- git 2+
+- (Required for Windows machines only) WSL2 + Ubuntu 22.04.3 LTS (Jammy Jellyfish)
    1. [Install WSL2 with Ubuntu 22.04.2 LTS](https://www.youtube.com/watch?v=28Ei63qtquQ)
    2. [Setup Docker Desktop with WSL2](https://docs.docker.com/desktop/wsl/)
    3. If using Visual Studio Code, [setup WSL2 with vscode](https://code.visualstudio.com/docs/remote/wsl) and install the "WSL extension" into the WSL's version of vscode.
 
-### 2. Git clone the repo
+
+### 1. Git clone the repo
 ```bash
 git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-gaming-app.git
 ```
 
-### 3. Setup frontend
+### 2. Setup frontend
 1. Go to the `frontend/` folder
 2. Install node dependencies:
    ```bash
@@ -61,7 +64,7 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
    ```
 3. Copy the `.env.example` file and name it `.env` **! IMPORTANT !**
 
-### 4. Setup backend
+### 3. Setup backend
 1. Go to the `backend/` folder
 2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
 3. Install composer dependencies (composer is a package manager for php)
@@ -89,7 +92,7 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
    alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
    ```
 
-### 5. Setup docusaurus
+### 4. Setup docusaurus
 1. Go to `documentation/` folder
 2. Install node dependencies:
    ```bash

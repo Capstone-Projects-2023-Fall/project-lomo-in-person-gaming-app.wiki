@@ -8,7 +8,6 @@ To learn more about React, consult the React docs.
 - Uses ReactJS to build out the frontend
 - Uses TailwindCSS to style the components. Refer to the TailwindCSS docs for css class names, ids, or pre-built UI components like buttons, forms, etc.
 - Uses a http-request library to make HTTP API calls
-  - needs to pick one
 
 ## Concepts
 - React is all about building reusable UI components. A component is a self-contained, independent piece of the user interface.
