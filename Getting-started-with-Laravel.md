@@ -2,9 +2,9 @@ Read as much as or as little as you want.
 
 This guide is meant to provide a general understand of how the backend works and start coding as quickly as possible.
 
-**For Docker commands and Laravel commands, check out the Docker Laravel Command guide.**
+**For executing commands in Docker, check out the Execute Docker Commands guide.**
 
-**For MongoDb data type conversion to PHP, check out the MongoDB database guide.**
+**For MongoDB data type conversion to PHP, check out the MongoDB datatype conversions guide.**
 
 ## The gist of backend
 - Purpose of backend is move data between the frontend and database
