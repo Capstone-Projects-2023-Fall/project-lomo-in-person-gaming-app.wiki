@@ -54,7 +54,7 @@ Any of these operating systems should work for development:
    docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
    ```
 4. Copy the `.env.example` file and name it `.env` **!important**
-5. Build the image and start the container (in detached mode)
+5. Build the image and start the docker container (in detached mode)
    ```bash
    ./vendor/bin/sail up -d
    ```
@@ -66,7 +66,7 @@ To stop the container: from your terminal, run `./vendor/bin/sail down`
 #### (Optional) Setup sail alias
 In order to use the `sail` command, it has to be completely typed out: `./vendor/bin/sail <command>`
 
-**If you want to use the docker commands, don't setup the alias.** Refer to the **Docker Laravel Commands** guide for executing laravel commands in docker.
+**If you want to use the docker commands, don't setup the alias.** Refer to the **Exceute commands in conatiner** guide for executing laravel commands in docker.
 
 If you want to use the sail command, then you can use `./vendor/bin/sail` or setup an alias to shortend it to `sail`.
 - To setup the alias run:
