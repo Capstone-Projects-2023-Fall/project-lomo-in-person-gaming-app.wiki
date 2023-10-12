@@ -78,14 +78,13 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
 
 ## Run app
 1. **Start the backend server**
-   1. Go to the `backend/` folder: `cd backend`
-   2. Open the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
-   3. Start the docker container:
-      1. Using sail, run `./vendor/bin/sail up -d`
-      2. Using docker commands, run `docker compose up -d`
+   ```bash
+   ./vendor/bin/sail up -d
+   ```
 2. **Start frontend server**
-   1. Go to the `frontend/` folder: `cd frontend`
-   2. Run `npm start` to start the development server
+   ```bash
+   npm start
+   ```
 3. Go to https://localhost:3000 to see the frontend server
 4. To see the backend UI, go to https://localhost
 
