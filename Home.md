@@ -44,7 +44,10 @@ Any of these operating systems should work for development:
 
 ### 3. Setup frontend
 1. Go to the `frontend` folder
-2. Install node dependencies: `npm install`
+2. Install node dependencies:
+   ```bash
+   npm install
+   ```
 
 ### 4. Setup backend
 1. Go to the `backend` folder
@@ -76,7 +79,10 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
 
 ### 5. Setup docusaurus
 1. Go to `documentation` folder
-2. Install node dependencies: run `yarn install`
+2. Install node dependencies:
+   ```bash
+   yarn install
+   ```
 
 ## Run app
 1. **Start the backend server**
