@@ -1,6 +1,4 @@
-Read as much as or as little as you want. 
-
-This guide is meant to provide a general understand of how the backend works and start coding as quickly as possible.
+This guide is meant to provide a general understand of how the Laravel backend works and start coding as quickly as possible.
 
 **For executing commands in the Docker container, check out the Execute commands in container guide.**
 
@@ -9,7 +7,7 @@ This guide is meant to provide a general understand of how the backend works and
 ## The gist of backend
 - Purpose of backend is move data between the frontend and database
   - It does that by creating a url route in the `routes/api.php` file. Each route is mapped to a function inside the Controller files to handle that data. Each Controller file explicitly uses its associated Model file to send data to the database. For each Model file, Laravel will use their associated migration files to send data to the database behind the scenes.
-- Uses Laravel as the API backend
+- Uses Laravel as the API backend ONLY
 - Uses Laravel WebSockets to push real-time changes
 - Uses the Laravel Sanctum middleware to create private API routes
 
