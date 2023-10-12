@@ -1,8 +1,8 @@
 # Contributing
 
-If you would like to contribute to this project, please git clone this repo and setup your machine following the instructions below.
-
 LOMO is a full-stack, mobile-first web app using **ReactJS and Tailwind CSS** for the frontend, a **dockerized Laravel PHP** as the API backend, and **MongoDB** as the database.
+
+If you would like to contribute to this project, please git clone this repo and setup your machine following the instructions below.
 
 For frontend development, checkout the **Getting started with React** guide.
 
