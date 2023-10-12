@@ -117,7 +117,7 @@ This command will generate any events or listeners that are listed in your Event
 php artisan event:generate EventName
 ```
 
-### Calling API's
+### Creating API routes
 
 **Route syntax:**
 ```php
