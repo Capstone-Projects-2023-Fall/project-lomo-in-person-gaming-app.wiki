@@ -1,5 +1,3 @@
-# Contributing
-
 LOMO is a full-stack, mobile-first web app using **ReactJS and Tailwind CSS** for the frontend, a **dockerized Laravel PHP** as the API backend, and **MongoDB** as the database.
 
 For frontend development, checkout the **Getting started with React** guide.
@@ -133,13 +131,3 @@ php artisan storage:link
 php artisan cache:clear
 php artisan config:clear
 ```
-
-# Issues and feature requests
-To report any issues and/or bugs, please open an issue and include the following information so we can better understand and solve the problem:
-
-- State what the issue is
-- What did you do to encounter this issue so that we can replicate it
-- What browser you were using and what version was it
-- What your operating system is
-
-If you would like to make a feature request, please include in the title "Feature request:". For example, "Feature request: add dark mode".
