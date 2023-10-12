@@ -1,20 +1,28 @@
-**For frontend development, checkout the Getting started with React guide.**
-- Uses ReactJS
-- TailwindCSS for styling
-- Uses a http-request library to make HTTP API calls
-  - needs to pick one
-- Google Maps API to generate the map
+## Tech stack
 
-**For backend development, checkout the Getting started with Laravel guide.**
-- Uses Laravel for API backend
-- Uses MongoDB for database
-- Uses Laravel Sanctum as the middleware to authenticate API routes
-- uses WebSockets to push real-time changes
-  - needs to pick WebSocket library that can be supported by Laravel and React. checkout the [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting) for options
+### Frontend
 
-**For executing commands in the Docker container, check out the Execute commands in container guide.**
+- ReactJS
+- Tailwind CSS
 
-**For MongoDB data type conversion to PHP, check out the MongoDB datatype conversions guide.**
+For frontend development, checkout the **Getting started with React** guide.
+
+
+### Backend
+
+- Laravel PHP as the API backend ONLY
+  - Laravel Sanctum for API authentication
+  - Laravel WebSockets for WebSockets
+
+For backend development, checkout the **Getting started with Laravel** guide.
+
+For docker commands and executing commands in the docker container, checkout the **Executing commands in container** guide.
+
+
+### Database
+- MongoDB
+
+For MongoDB data type conversion to PHP, check out the **MongoDB datatype conversions** guide.
 
 ## Setup local machine
 
