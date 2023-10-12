@@ -1,27 +1,12 @@
 ## Tech stack
 
-**Frontend:**
-
-- ReactJS
-- Tailwind CSS
+LOMO is a full-stack, mobile-first web app using ReactJS and Tailwind CSS for the frontend, a dockerized Laravel PHP framework as the API backend, and MongoDB as the backend.
 
 For frontend development, checkout the **Getting started with React** guide.
-
-
-**Backend:**
-
-- Laravel PHP as the API backend ONLY
-  - Laravel Sanctum for API authentication
-  - Laravel WebSockets for WebSockets
-- Docker
 
 For backend development, checkout the **Getting started with Laravel** guide.
 
 For docker commands and executing commands in the docker container, checkout the **Executing commands in container** guide.
-
-
-**Database:**
-- MongoDB
 
 For MongoDB data type conversion to PHP, check out the **MongoDB datatype conversions** guide.
 
