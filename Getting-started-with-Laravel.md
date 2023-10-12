@@ -2,7 +2,7 @@ Read as much as or as little as you want.
 
 This guide is meant to provide a general understand of how the backend works and start coding as quickly as possible.
 
-**For executing commands in the Docker container, check out the Execute commands in Docker guide.**
+**For executing commands in the Docker container, check out the Execute commands in container guide.**
 
 **For MongoDB data type conversion to PHP, check out the MongoDB datatype conversions guide.**
 
