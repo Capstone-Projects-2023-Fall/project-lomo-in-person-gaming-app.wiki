@@ -93,7 +93,7 @@ If you want to use the sail command, then you can continue to use `./vendor/bin/
    ```
 3. Go to https://localhost:3000 to see the frontend server
 
-## Stop running the app
+### Stop running the app
 1. Stop docker
    ```bash
    ./vendor/bin/sail down
