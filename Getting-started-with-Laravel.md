@@ -129,13 +129,13 @@ Courtesy of Professor Applebaum. This simple API creates a public hello world ro
 
 All routes created in the `api.php` file will build on the `/api/` route. For example, the full '/hello' route will be https://localhost/api/hello. On the frontend, it will be called using only the subpage url `/api/hello`.
 
-    ```php
-    // api.php
+```php
+// api.php
 
-    Route::get('/hello', function (){
-        return response()->json(['message': 'Hello world from Laravel!']);
-    });
-    ```
+Route::get('/hello', function (){
+    return response()->json(['message': 'Hello world from Laravel!']);
+});
+```
 
 **Test the GET API request (various methods to do so)**
   - Go to http://localhost/api/hello in the browser
