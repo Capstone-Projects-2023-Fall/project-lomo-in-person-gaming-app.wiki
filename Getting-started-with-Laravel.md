@@ -43,7 +43,9 @@ This guide is meant to provide a general understand of how the backend works and
 - `app/Event/`: triggers websocket event
 - `app/Listener/`: sends data through websocket when event is triggered
 - `app/Providers/EventServiceProvider.php`: a file to register events and event listeners so that Laravel can use them and recognize them
+- `app/tests/Feature`: all the feature test files
 - And more to be discovered
+
 
 ## Resource links
 - [Laravel Routing doc](https://laravel.com/docs/10.x/routing)
@@ -73,6 +75,14 @@ Example files generated with ModelName = User:
 - Model: User
 - Controller: UserController with CRUD functions and automatically connects the User model file
 - Migration: create_users_table
+
+**Generate FEATURE tests**
+
+Feature test files will be generated in the `app/tests/Feature/` folder.
+
+```bash
+php artisan make:test FeatureTestName
+```
 
 **Generate models only**
 ```bash
@@ -271,4 +281,58 @@ use App\Http\Controller\BeaconController;
 Route::resource('beacons', BeaconController::class, [
     'except': ['edit', 'create']
 ]);
+```
+
+### Testing
+Please refer to the [Laravel testing docs]() on how to test. This test is specifically under the "[HTTP request]()" section of the Laravel Testing docs.
+
+Feature tests will be testing the [Use Cases]() listed in the LOMO docusaurus, and they will also be listed in the LOMO miro board.
+
+**To run tests:**
+```bash
+php artisan test
+
+# using the sail command
+sail artisan test 
+
+# using the docker command
+docker exec -it backend-laravel.test-1 php artisan test 
+```
+
+**To create tests:**
+
+Find the feature test to see if it's already created under `app/tests/Feature`. Otherwise, generate a new test using `php artisan make:test FeatureTestName`.
+
+```php
+// CreateBeaconTest.php
+
+class CreateBeaconTest extends TestCase
+{
+    /**
+     * Tests the post request to the '/api/beacons' route to create a new beacon.
+     * Should return success status code 201 for successful resource creation.
+     */
+    public function test_post_request_returns_successful_response(): void
+    {
+        $response = $this->post('/api/beacons', [
+            'host_id' => '0',
+            'title' => 'Smash brothers',
+        ]);
+
+        $response->assertStatus(201);
+    }
+
+    /**
+     * Tests that validation checks FAIL on the POST request for beacons.
+     * Should return a 422 status code for unprocessable entity.
+     */
+    public function test_validation_failed_on_post_request_returns_error_response(): void
+    {
+        $response = $this->withHeaders([
+            'Accept' => 'application/json'
+        ])->post('/api/beacons', ['host_id' => '', 'title' => '',]);
+
+        $response->assertStatus(422);
+    }
+}
 ```
