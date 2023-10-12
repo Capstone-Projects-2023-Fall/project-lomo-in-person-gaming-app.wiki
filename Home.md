@@ -13,6 +13,7 @@ For frontend development, checkout the **Getting started with React** guide.
 - Laravel PHP as the API backend ONLY
   - Laravel Sanctum for API authentication
   - Laravel WebSockets for WebSockets
+- Docker
 
 For backend development, checkout the **Getting started with Laravel** guide.
 
@@ -66,7 +67,7 @@ git clone https://github.com/Capstone-Projects-2023-Fall/project-lomo-in-person-
 
 ### 3. Setup backend
 1. Go to the `backend/` folder
-2. Start the Docker Desktop application (Docker Desktop must be running the background to run any 
+2. Start the Docker Desktop application (Docker Desktop must be running the background to run any docker commands)
 3. Install composer dependencies (composer is a package manager for php)
    ```bash
    docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php82-composer:latest composer install --ignore-platform-reqs
@@ -124,9 +125,10 @@ export PROJECT_NAME=project-lomo-in-person-gaming-app && yarn start
 ```
 
 ## Troubleshooting for Windows
-If you **CANNOT RUN THE DOCKER COMMAND TO INSTALL COMPOSER DEPENDENCIES**, you must git clone the project in the WSL's VM and use the files and folders instead of crossing over to the Windows files and folders. Unfortunately, this is the only solution right now unless someone figures out another one.
+If you **CANNOT RUN THE DOCKER COMMAND TO INSTALL COMPOSER DEPENDENCIES**, (official solution) you must git clone the project in the WSL's virtual machine instead of crossing over to the Windows files and folders. 
+- (Unofficial solution) If you wish to use the repo on your Windows filesystem AND already have PHP 8.2.10 and composer installed on your development machine, then run `composer install --ignore-platform-reqs` to install the composer dependencies. Just remember to use the `sail` or `docker` commands when running any `php` or `composer` commands AFTER the Docker container is setup so that the commands run inside the docker container and NOT on your machine! 
 
-If you **get a PERMISSIONS type error for `/var/www/html/storage`**, you need to change the permissions and owner of the `storage/` folder. In the container's terminal (Docker Desktop Dashboard > "Containers" tab > laravel.test > "exec" tab), run these commands in order:
+If you **get a PERMISSIONS type error for `/var/www/html/storage`**, you need to change the permissions and owner of the `storage/` folder (only do this on the development machine!). In the container's terminal (Docker Desktop Dashboard > "Containers" tab > laravel.test > "exec" tab), run these commands in order:
 
 ```bash
 # enter the bash command line
