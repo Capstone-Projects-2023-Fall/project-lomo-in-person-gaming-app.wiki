@@ -89,8 +89,9 @@ If you want to use the sail command, then you can use `./vendor/bin/sail` or set
 
 ## Stop running the app
 1. Stop docker
-   1. Using sail, run `./vendor/bin/sail down`
-   2. Using docker, run `docker compose down`
+   ```bash
+   ./vendor/bin/sail down
+   ```
 2. Stop the react server: enter `Ctrl+C` into the terminal running the react server.
 
 ## Run docusaurus
