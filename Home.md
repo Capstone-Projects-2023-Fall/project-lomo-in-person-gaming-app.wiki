@@ -1,3 +1,5 @@
+# Migrated and Condensed to [Docusaurus's Resource page](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/resources/intro)
+
 LOMO is a full-stack, mobile-first web app using **ReactJS and Tailwind CSS** for the frontend, **Laravel Sail** (dockerized version of Laravel) as the API backend, **MongoDB** as the database hosted on MongoDB Atlas, and **Docusaurus** as the documentation site hosted on **GitHub Pages**.
 
 Check out the [Setup Instructions](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/resources/setup-instructions) section on how to setup a local instance of the app.
