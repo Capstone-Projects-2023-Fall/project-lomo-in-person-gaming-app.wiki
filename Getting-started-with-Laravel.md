@@ -1,6 +1,6 @@
 This guide is meant to provide a general understand of how the Laravel backend works and start coding as quickly as possible.
 
-This guide will use the `sail` command. For docker commands, check out the [Docker commands guide](/contributing/docker-commands).
+This guide will use the `sail` command. For docker commands, check out the [Docker commands guide](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/contributing/docker-commands).
 
 **The purpose of backend is move data between the frontend and database.** It does that by creating a url route in the `routes/api.php` file. Each route is mapped to a function inside the Controller files to handle that data. Each Controller file explicitly uses its associated Model file to send data to the database. For each Model file, Laravel will use their associated migration files to send data to the database behind the scenes.
 - Uses Laravel as the API backend ONLY
@@ -119,7 +119,7 @@ We don't actually need to manually create any files in Laravel. We can use the `
 
 ## Laravel Commands
 
-This guide will use the `sail` command. For docker commands, check out the [Docker commands guide](/contributing/docker-commands).
+This guide will use the `sail` command. For docker commands, check out the [Docker commands guide](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/contributing/docker-commands).
 
 ### Run tests
 ```bash
