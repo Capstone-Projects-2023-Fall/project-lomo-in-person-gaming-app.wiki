@@ -1,30 +1,81 @@
 This guide is meant to provide a general understand of how the Laravel backend works and start coding as quickly as possible.
 
-To learn more about Laravel, consult the Laravel docs.
-- [Laravel Routing doc](https://laravel.com/docs/10.x/routing)
-- [Laravel Controller doc](https://laravel.com/docs/10.x/controllers)
-- [Laravel Model doc](https://laravel.com/docs/10.x/eloquent)
-- [Laravel WebSocket doc](https://laravel.com/docs/10.x/broadcasting)
-  - [Laravel Event and Event Listener docs](https://laravel.com/docs/10.x/events)
-- [Laravel Sanctum docs to authenticate API routes](https://laravel.com/docs/10.x/sanctum)
-- [Laravel Testing docs](https://laravel.com/docs/10.x/testing)
+This guide will use the `sail` command. For docker commands, check out the [Docker commands guide](/contributing/docker-commands).
 
-To learn more about MongoDB, consult the MongoDB docs and the MongoDB-Laravel docs on github:
-- [MongoDB docs](https://www.mongodb.com/docs/)
-- [MongoDB-Laravel docs on github](https://github.com/mongodb/laravel-mongodb)
-
-This guide will use the `sail` command. For docker commands, check out the **Execute commands in container** guide.
-
-For MongoDB data type conversion to PHP, check out the **MongoDB datatype conversions** guide.
-
-## The gist of backend
-- Purpose of backend is move data between the frontend and database
-  - It does that by creating a url route in the `routes/api.php` file. Each route is mapped to a function inside the Controller files to handle that data. Each Controller file explicitly uses its associated Model file to send data to the database. For each Model file, Laravel will use their associated migration files to send data to the database behind the scenes.
+**The purpose of backend is move data between the frontend and database.** It does that by creating a url route in the `routes/api.php` file. Each route is mapped to a function inside the Controller files to handle that data. Each Controller file explicitly uses its associated Model file to send data to the database. For each Model file, Laravel will use their associated migration files to send data to the database behind the scenes.
 - Uses Laravel as the API backend ONLY
 - Uses Laravel WebSockets to push real-time changes
 - Uses the Laravel Sanctum middleware to create private API routes
 
-## Concepts
+## Data flow
+
+### HTTP requests
+```mermaid
+sequenceDiagram
+  participant Frontend
+  participant API Middleware
+  participant Controller
+  participant Model
+  participant Database
+
+  Frontend->>API Middleware: Sends a GET request with token
+  activate API Middleware
+  
+  API Middleware->>Controller: Successfully authenticates the token<br>Sends request to associated function
+  deactivate API Middleware
+  activate Controller
+
+  Controller->>Model: Creates a new Model object
+  activate Model
+  Model-->>Controller: Returns a new Model instance
+  deactivate Model
+
+  Controller->>Database: Use Model object to get data
+  activate Database
+  Database-->>Controller: Returns data
+  deactivate Database
+  
+  Controller-->>Frontend: Returns data
+  deactivate Controller
+```
+
+### WebSockets
+```mermaid
+sequenceDiagram
+  participant Frontend
+  participant API Middleware
+  participant Controller
+  participant Model
+  participant Database
+  participant Event Listener
+
+  Frontend->>API Middleware: Sends a POST request with token
+  activate API Middleware
+  
+  API Middleware->>Controller: Successfully authenticates the token<br>Sends request to associated function
+  deactivate API Middleware
+  activate Controller
+
+  Controller->>Model: Creates a new Model object
+  activate Model
+  Model-->>Controller: Returns a new Model instance
+  deactivate Model
+
+  Controller->>Database: Use Model object to create data
+  activate Database
+  Database-->>Controller: Returns successfully created
+  deactivate Database
+  
+  Controller->>Event Listener: Calls Event->broadcastWith() function
+  deactivate Controller
+  activate Event Listener
+
+  Event Listener->>Frontend: Sends newly created beacon data through WebSocket
+
+  Frontend->>Frontend: Displays newly create beacon in real time
+```
+
+## Backend concepts
 - Laravel is an MVC framework, so it follows and uses the MVC pattern
 - MVC pattern
   - The Model refers to the database. These files can read and write to the database.
@@ -41,7 +92,7 @@ For MongoDB data type conversion to PHP, check out the **MongoDB datatype conver
   - API routes are links that are specifically used for sending data to and from the server and requires authentication to access the link/route.
   - API routes must be routed through middleware to make them private, called "authenticating routes/API's"
 
-## Files and folders
+## Laravel files and folders
 
 We don't actually need to manually create any files in Laravel. We can use the `sail artisan` commands to scaffold files for us in. Check out the **Laravel Commands** section on how to generate files.
 
@@ -66,13 +117,18 @@ We don't actually need to manually create any files in Laravel. We can use the `
 - `app/tests/Feature`: all the feature test files
 
 
-## Commands
+## Laravel Commands
 
-This guide will use the `sail` command. For the docker commands, check out the **Excecuting commands in container** guide.
+This guide will use the `sail` command. For docker commands, check out the [Docker commands guide](/contributing/docker-commands).
 
-### Run ALL tests
+### Run tests
 ```bash
 sail artisan test
+```
+
+### View a list of API routes
+```bash
+sail artisan route:list
 ```
 
 ### Generate files
@@ -123,19 +179,25 @@ This command will generate any events or listeners that are listed in your Event
 sail artisan event:generate EventName
 ```
 
-## Code
+## Creating API routes
 
-### Creating API routes
+All routes created in the `api.php` file will build on the `/api/` route. For example, the full '/hello' route will be https://localhost/api/hello.
 
-**Route syntax:**
+### Route syntax
 ```php
 // public route
 Route::<httpRequest>('/url', functionToHandleData())
 ```
 
-Courtesy of Professor Applebaum. This simple API creates a public hello world route that can be called from the frontend. 
+The `<httpRequest>` is the HTTP request verb like `get`, `post`, `patch`, `put`, `delete`.
 
-All routes created in the `api.php` file will build on the `/api/` route. For example, the full '/hello' route will be https://localhost/api/hello. On the frontend, it will be called using only the subpage url `/api/hello`.
+The `functionToHandle()` will decide what to do with the data. Normally, it references a function in a Controller class, but it can also be a nameless function too.
+
+### Hello World example
+
+Courtesy of Professor Applebaum. 
+
+This simple API creates a public hello world route that returns a JSON message string of 'Hello World'.
 
 ```php
 // api.php
@@ -145,12 +207,13 @@ Route::get('/hello', function (){
 });
 ```
 
-**Test the GET API request (various methods to do so)**
+#### Test the GET API request
+There are various ways to test the GET method:
   - Go to http://localhost/api/hello in the browser
   - Run `curl http://localhost/api/hello`
   - Use the _Desktop_ version of Postman
 
-**Call route from a component in React**
+#### Call API from a component in React
 
 ```jsx
 // MyComponent.js
@@ -170,8 +233,8 @@ function MyComponent() => {
             redirect: 'follow'
         };
         
-        // call the API using fetch, a builtin http-request package
-        // when using a different package, we can just use that
+        // calls the API using fetch, a builtin http-request package
+        // if we decide to use a different package, we can just use that
         // the point is that api calls must be in the useEffect() function
         fetch("http://localhost/api/hello", requestOptions)
             .then(response => response.json())
@@ -192,7 +255,33 @@ function MyComponent() => {
 export default MyComponent
 ```
 
-### Models, Controllers, and Routes together
+### Mass create routes with Route Resource
+
+The `Route::resource()` method automatically defines all the CRUD routes and methods in the Controller class and maps each of the routes to its corresponding 'resource' methods.
+
+Read more about the `Route::resource()` method and usage in the [Laravel controller docs](https://laravel.com/docs/10.x/controllers)
+
+**The route and method mappings:**
+- GET /resource: Maps to the index method, which displays a list of resource items.
+- ~~GET /resource/create: Maps to the create method, which displays a form to create a new resource item.~~
+- POST /resource: Maps to the store method, which processes the submission of the create form to store a new resource item.
+- GET /resource/{resource}: Maps to the show method, which displays the details of a specific resource item.
+- ~~GET /resource/{resource}/edit: Maps to the edit method, which displays a form to edit an existing resource item.~~
+- PUT / PATCH /resource/{resource}: Maps to the update method, which processes the submission of the edit form to update an existing resource item.
+- DELETE /resource/{resource}: Maps to the destroy method, which handles the deletion of a specific resource item.
+
+**Usage example**
+
+Creates a route for each method in the BeaconController class except for the 'edit' and 'create' methods.
+```php
+use App\Http\Controller\BeaconController;
+
+Route::resource('beacons', BeaconController::class, [
+    'except': ['edit', 'create']
+]);
+```
+
+## Handling HTTP Requests
 This simple API example will get user from the database and create user and insert it to the database. 
 
 **Disclaimers:**
@@ -288,43 +377,22 @@ protected $fillable = [
   - Localhost url: http://localhost/api/users
 
 
-### Route resource (mass create routes)
+## Testing
 
-The `Route::resource()` method automatically defines all the CRUD routes and methods in the Controller class and maps each of the routes to its corresponding 'resource' methods.
+Laravel has its own builtin testing suite.
 
-Read more about the `Route::resource()` method and usage in the [Laravel controller docs](https://laravel.com/docs/10.x/controllers)
+Please refer to the [Laravel testing docs](https://laravel.com/docs/10.x/testing) on how to test.
 
-**The route and method mappings:**
-- GET /resource: Maps to the index method, which displays a list of resource items.
-- GET /resource/create: Maps to the create method, which displays a form to create a new resource item.
-- POST /resource: Maps to the store method, which processes the submission of the create form to store a new resource item.
-- GET /resource/{resource}: Maps to the show method, which displays the details of a specific resource item.
-- GET /resource/{resource}/edit: Maps to the edit method, which displays a form to edit an existing resource item.
-- PUT / PATCH /resource/{resource}: Maps to the update method, which processes the submission of the edit form to update an existing resource item.
-- DELETE /resource/{resource}: Maps to the destroy method, which handles the deletion of a specific resource item.
+Feature tests in the backend will be testing the [Use Cases](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/docs/requirements/use-case-descriptions) listed in the LOMO docusaurus, and they will also be listed in the LOMO miro board.
 
-**Usage example**
-
-Creates a route for each method in the BeaconController class except for the 'edit' and 'create' methods.
-```php
-use App\Http\Controller\BeaconController;
-
-Route::resource('beacons', BeaconController::class, [
-    'except': ['edit', 'create']
-]);
-```
-
-### Testing
-Please refer to the [Laravel testing docs](https://laravel.com/docs/10.x/testing) on how to test. This test is specifically under the "[HTTP tests section of the Laravel testing docs](https://laravel.com/docs/10.x/http-tests)".
-
-Feature tests will be testing the [Use Cases](https://capstone-projects-2023-fall.github.io/project-lomo-in-person-gaming-app/docs/requirements/use-case-descriptions) listed in the LOMO docusaurus, and they will also be listed in the LOMO miro board.
-
-**To run tests:**
+### Run tests
 ```bash
 sail artisan test
 ```
 
-**To create tests:**
+For the docker command, check out the [Docker commands guide](/contributing/docker-commands).
+
+### Create tests
 
 First, check the `Feature` to see if it's already created under `app/tests/Feature`. If a feature test doesn't exist, then generate a new test using `sail artisan make:test FeatureTestName`.
 
@@ -367,7 +435,7 @@ class CreateBeaconTest extends TestCase
 }
 ```
 
-## HTTP status codes
+## Resource: HTTP status codes
 
 Here's a list of relevant HTTP status codes that we might use:
 
@@ -399,3 +467,22 @@ Here's a list of relevant HTTP status codes that we might use:
 - 502 Bad Gateway: The server, while acting as a gateway or proxy, received an invalid response from the upstream server it accessed.
 - 503 Service Unavailable: The server is currently unable to handle the request due to temporary overloading or maintenance.
 - 504 Gateway Timeout: The server, while acting as a gateway or proxy, did not receive a timely response from the upstream server.
+
+## Resource: MongoDB datatype conversion to PHP
+Please refer to the database diagram for database tables and fields.
+
+- **String**: Converted to PHP string.
+- **Integer (Int32)**: Converted to PHP integer.
+- **Long (Int64)**: Converted to PHP float for 64-bit integers (since PHP's `int` is 32-bit).
+- **Double**: Converted to PHP float.
+- **Boolean**: Converted to PHP boolean.
+- **Date**: Converted to PHP `DateTime` object.
+- **Array**: Converted to PHP array.
+- **Embedded Document (Subdocument)**: Converted to PHP associative array or object.
+- **ObjectId**: Converted to PHP string (hex representation).
+- **Binary Data**: Converted to PHP binary data.
+- **Decimal128**: Converted to PHP string (MongoDB's Decimal128 is precise and can have more significant digits than PHP float).
+- **Undefined**: Converted to PHP `null`.
+- **MinKey**: Converted to PHP `null`.
+- **MaxKey**: Converted to PHP `null`.
+- **Regular Expression**: Converted to PHP string (regex pattern).
